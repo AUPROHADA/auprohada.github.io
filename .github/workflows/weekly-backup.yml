@@ -1,0 +1,29 @@
+name: Sauvegarde hebdomadaire du dépôt
+
+on:
+  schedule:
+    - cron: "17 3 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer l’historique Git
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Créer une archive Git
+        run: git bundle create "$RUNNER_TEMP/auprohada-backup.bundle" --all
+
+      - name: Conserver l’archive pendant 90 jours
+        uses: actions/upload-artifact@v4
+        with:
+          name: auprohada-backup-${{ github.run_id }}
+          path: ${{ runner.temp }}/auprohada-backup.bundle
+          retention-days: 90
+          if-no-files-found: error

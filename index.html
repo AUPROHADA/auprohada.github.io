@@ -23,7 +23,9 @@
   "url": "https://auprohada.github.io/"
 }
 </script>
-<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAwFBMVEXs0KHg182boKPvsJforlz5o3j0n3PvmRvyy3L/7/Rvbmy3y9X/c3Nol5j5nW//q5Rckmecyq1qdYdiow+mrlz/AACYrSScqMP/zLI3ml7HJCDaYhXJVWEeehsYZ1KEJyKpZwmqVVWISWegxWbr4CD6+voAAADo6vD8lwTT19r5uZnb5OnT2+P16NX/qlWpuMcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD9HQAxAAAAMHRSTlP9/v/q+Jkm//8G//8C/2EU//7//v8B//8K//////////8D/////gD+//7u/v7/A//CeOnRAAACFElEQVR42o1TaZfbIAyUANt4WSfOscle7fbiMib+//+uA3ZeX/uhrV7igxmk8UiQq9HfnNvvGjlJ/Jrd3rlbvyJUr4/Otc3EdguemrYu3gk31zdkfwtqeixvhL1rZbZ/RJYtgEq4uXbaUuN/SNb7XJ6mfWEQSgFPfE2yO4mJxtEOD28/2LJWPUDqH5+Vtcu3kd/fLkapxHb4/NqR/HL6pPqvPd1ck20+nzW9QycVLcawt/Lj5ZAbd6OnlkgRML/KuJy+Q4iWXGRQ+0SusdRVBw6jZhvHcUj25dTFym8cQSFTzJB+vryyTSYV7gHvfjzYqaUddnsvzpyIpRSIRYhYcHsUlnfUAI/zcOTkgQjIIcLd+zlJiRokK8GYeRYCmOq60ClQ5jnO0C1pKoRoYhJCqyKcKISgjYjMkDPVDMwL9utua4MKodPIYWoGEGazLHGgoB7ugRx0XJZ7iWiuyzLooIYj5AEXqKLicr2XiMuAFEisSa9tB6FL8yqyfKZZmGcQsKw2HASffPnM1SjYokNlFEKHBwUnfDGqDEsl5EoIpQa8CGQLAVa7ZiX4mjgEpFWKOm19SrVZaPdGWBlofFBK11213XVgygsYWcPnrILKK14HBiMnVwNLEpupDM+qysrnx74OrbzPuv/1UPC2DG0d++KWmMu+iNgKTm05OuRWRk7MHDlGmI37HElV/P+O3r8P79+O/0+z4W0hy2UxdgAAAABJRU5ErkJggg==">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#F15A0A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,18 +67,16 @@ h2 em,h1 em{font-style:normal;color:var(--o)}
 .cur-logo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
 #cur>span{position:relative;z-index:1}
 /* hero */
-.hero{position:relative;margin-top:14px;min-height:min(78vh,620px);border-radius:32px;overflow:hidden;display:grid;place-items:center;text-align:center;color:#fff;padding:90px 22px;background:#14141b}
-.hero-slide{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(20,20,27,.78),rgba(20,20,27,.52)),var(--slide-image);background-position:center,center 48%;background-size:cover;opacity:0;transition:opacity .9s ease}
-.hero-slide.is-active{opacity:1}
-.hero-controls{position:absolute;right:24px;bottom:24px;z-index:3;display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid rgba(255,255,255,.26);border-radius:99px;background:rgba(20,20,27,.55);backdrop-filter:blur(8px)}
-.hero-controls button{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.4);border-radius:50%;color:#fff;font-size:1.2rem;transition:background .2s,transform .2s}
-.hero-controls button:hover{background:var(--o);transform:scale(1.06)}
-.hero-controls span{min-width:42px;color:#fff;font-size:.78rem;font-weight:700}
-.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.35) 1.4px,transparent 1.6px);background-size:26px 26px;-webkit-mask:radial-gradient(circle at 70% 50%,#000,transparent 70%);mask:radial-gradient(circle at 70% 50%,#000,transparent 70%);animation:drift 18s linear infinite}
+#accueil{width:100%;max-width:none;padding:0}
+#accueil .hero{margin:0;min-height:calc(100vh - 76px);min-height:calc(100svh - 76px);border-radius:0}
+.hero{position:relative;min-height:min(78vh,620px);border-radius:32px;overflow:hidden;display:grid;place-items:center;text-align:center;color:#fff;padding:90px 22px;background:#14141b}
+.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,20,27,.78),rgba(20,20,27,.52))}
+.dots{position:absolute;z-index:2;inset:0;background-image:radial-gradient(rgba(255,255,255,.35) 1.4px,transparent 1.6px);background-size:26px 26px;-webkit-mask:radial-gradient(circle at 70% 50%,#000,transparent 70%);mask:radial-gradient(circle at 70% 50%,#000,transparent 70%);animation:drift 18s linear infinite}
 @keyframes drift{to{background-position:260px 130px}}
-.scale{position:absolute;right:-30px;bottom:-40px;width:min(520px,70%);opacity:.18;animation:sway 7s ease-in-out infinite;transform-origin:50% 12%}
+.scale{position:absolute;z-index:2;right:-30px;bottom:-40px;width:min(520px,70%);opacity:.18;animation:sway 7s ease-in-out infinite;transform-origin:50% 12%}
 @keyframes sway{50%{transform:rotate(3deg)}}
-.hero-copy{position:relative;z-index:1;width:min(100%,820px)}
+.hero-copy{position:relative;z-index:3;width:min(100%,820px)}
 .tag{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 16px;font-size:.78rem;margin-bottom:22px;background:rgba(255,255,255,.08);backdrop-filter:blur(6px)}
 .hero .tag{display:block;width:fit-content;max-width:100%;margin:0 auto 22px;border-radius:18px;padding:8px 16px;line-height:1.45;text-wrap:balance}
 .hero p{margin:22px auto 30px;max-width:560px;color:#e8e2dc}
@@ -238,7 +238,7 @@ p{font-size:.95rem;line-height:1.7;font-weight:500;text-align:justify;text-justi
 .links.open{display:flex;position:absolute;top:70px;left:20px;right:20px;flex-direction:column;background:var(--w);padding:22px;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.12)}
 .feat,.steps{grid-template-columns:1fr 1fr}.about,.cg,.g3,.tl,.fg{grid-template-columns:1fr}.pic{min-height:320px}.dark{margin:0 10px;padding:40px 20px}}
 @media(max-width:520px){.feat,.steps{grid-template-columns:1fr}}
-@media(max-width:520px){.hero-controls{right:16px;bottom:16px}.hero{padding-bottom:100px}}
+@media(max-width:520px){.hero{padding-bottom:100px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 span i{transform:none}}
 </style>
 </head>
@@ -254,24 +254,18 @@ p{font-size:.95rem;line-height:1.7;font-weight:500;text-align:justify;text-justi
 
 <main>
 <!-- ACCUEIL -->
-<section class="page wrap" id="accueil">
-<div class="hero" aria-roledescription="diaporama" aria-label="Présentation de l’AUPROHADA">
-<span class="hero-slide is-active" style="--slide-image:url('IMAGES/Photo de couverture.jpg')" aria-hidden="true"></span>
-<span class="hero-slide" style="--slide-image:url('IMAGES/499545453_1154316950070344_5346061862304732221_n.jpg')" aria-hidden="true"></span>
-<span class="hero-slide" style="--slide-image:url('IMAGES/686540293_1461485166020186_4757292241862499057_n.jpg')" aria-hidden="true"></span>
-<span class="hero-slide" style="--slide-image:url('IMAGES/614021621_1359214489580588_2838388953701913086_n.jpg')" aria-hidden="true"></span>
+<section class="page" id="accueil">
+<div class="hero">
+<img class="hero-image" src="IMAGES/Photo de couverture.jpg" alt="Photo de groupe de membres et participants de l’AUPROHADA">
 <div class="dots"></div>
 <svg class="scale" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M100 20v150M60 170h80M30 55h140M30 55l-22 55a28 20 0 0 0 44 0zM170 55l-22 55a28 20 0 0 0 44 0z"/></svg>
 <div class="hero-copy"><span class="tag" style="font-size:clamp(1.1rem,3.2vw,1.7rem);font-weight:800;letter-spacing:.16em;padding:8px 28px">AUPROHADA</span>
 <h1><span><i>Promouvoir le droit OHADA,</i></span> <span><i style="animation-delay:.15s">former les juristes</i></span> <span><i style="animation-delay:.3s">de demain</i></span></h1>
 <p style="max-width:640px">L’Association Universitaire pour la Promotion du Droit OHADA (AUPROHADA) s’engage, selon sa devise « Promouvoir l’OHADA, notre mission », à former les juristes de demain. Nous vulgarisons le droit des affaires harmonisé en Afrique auprès des étudiants, des enseignants et des professionnels.</p>
 <a class="btn w" href="#activites">Découvrir nos activités <b style="background:var(--o);color:#fff">↗</b></a></div>
-<div class="hero-controls" aria-label="Commandes du diaporama">
-<button type="button" id="hero-prev" aria-label="Image précédente">‹</button>
-<span id="hero-counter" aria-live="polite">01 / 04</span>
-<button type="button" id="hero-next" aria-label="Image suivante">›</button>
-</div></div>
+</div>
 
+<div class="wrap" id="home-content">
 <div class="sec about">
 <div class="pic rv"><img src="IMAGES/499545453_1154316950070344_5346061862304732221_n.jpg" alt="Une étudiante prend la parole lors d’une activité juridique"><em>« Promouvoir l’OHADA, notre mission »</em></div>
 <div class="rv"><span class="small">Qui sommes-nous</span>
@@ -284,6 +278,7 @@ p{font-size:.95rem;line-height:1.7;font-weight:500;text-align:justify;text-justi
 
 <div class="feat" id="pil"></div>
 <div class="st"><div class="rv"><b data-n="2017">0</b><span>Année de création</span></div><div class="rv" style="--i:1"><b data-n="4">0</b><span>Axes d’engagement</span></div><div class="rv" style="--i:2"><b data-n="10">0</b><span>Matières du droit OHADA explorées</span></div></div>
+</div>
 </section>
 <section class="page" id="accueil2"></section>
 
@@ -389,7 +384,7 @@ p{font-size:.95rem;line-height:1.7;font-weight:500;text-align:justify;text-justi
 
 <footer><div class="wrap"><div class="fg">
 <div><a class="logo" href="#accueil"><img src="IMAGES/logo.jpg" alt="">AUPROHADA</a><p>Association Universitaire pour la Promotion du Droit OHADA.</p></div>
-<div><a href="#apropos">À propos</a><a href="#ohada">L’OHADA</a><a href="#activites">Activités</a><a href="#contact">Contact</a></div>
+<div><b>Explorer</b><a href="#apropos">À propos</a><a href="#ohada">L’OHADA</a><a href="#activites">Activités</a><a href="#contact">Contact</a><b>Informations légales</b><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="conditions-utilisation.html">Conditions d’utilisation</a></div>
 <div><b>Publications</b><p>Consultez les annonces et comptes rendus de l’AUPROHADA sur OHADA.com.</p><a href="https://www.ohada.com/actualite.html?annonceur=auprohada" target="_blank" rel="noopener noreferrer">Voir les actualités ↗</a></div></div>
 <div class="cp">© <span id="yr"></span> AUPROHADA. Tous droits réservés.</div></div></footer>
 
@@ -423,23 +418,12 @@ const gallery=[["499502606_1153641000137939_1989514041856282511_n.jpg","Membres 
 $("#galerie").innerHTML=gallery.map(([file,caption],i)=>`<figure class="rv" style="--i:${i%3}"><img src="IMAGES/${file}" alt="${caption}" loading="lazy"><figcaption>${caption}</figcaption></figure>`).join("");
 const dk=document.createElement("div");
 dk.innerHTML=`<section class="dark rv"><div class="dh"><div><span class="tag" style="color:var(--o);border-color:#3a3a48">Nos activités</span><h2>Des programmes pour <em>chaque ambition</em></h2></div><div class="ctr"><button id="pv" aria-label="Précédent">←</button><button id="nx" aria-label="Suivant">→</button></div></div><div class="trk" id="trk">${acts.map(a=>`<a href="#activites" class="act"><div class="im"><img src="${a[2]}" alt="" loading="lazy"></div><h3>${a[0]}</h3><p>${a[1]}</p></a>`).join("")}</div></section>`;
-$("#accueil").append(dk);
+$("#home-content").append(dk);
 const T=["Promouvoir le droit OHADA, renforcer la formation juridique et rapprocher l’université des professionnels.","Contribuer à l’émergence d’une communauté de juristes compétents et rigoureux, engagés dans le développement du droit des affaires en Afrique.","Créée le 31 janvier 2017 à l’initiative de Koffi Roméo Kouamé, l’AUPROHADA accompagne la progression du droit OHADA en milieu universitaire et professionnel."];
 $$(".tabs button").forEach(b=>b.onclick=()=>{$$(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));const p=$("#tp");p.style.animation="none";p.offsetWidth;p.style.animation="";p.textContent=T[b.dataset.t]});
 $("#tp").textContent=T[0];
 $("#pv").onclick=()=>$("#trk").scrollBy({left:-360,behavior:"smooth"});
 $("#nx").onclick=()=>$("#trk").scrollBy({left:360,behavior:"smooth"});
-const hero=$("#accueil .hero"),heroSlides=$$(".hero-slide");
-let heroIndex=0,heroTimer=null;
-function setHeroSlide(index){heroIndex=(index+heroSlides.length)%heroSlides.length;heroSlides.forEach((slide,i)=>slide.classList.toggle("is-active",i===heroIndex));$("#hero-counter").textContent=`${String(heroIndex+1).padStart(2,"0")} / ${String(heroSlides.length).padStart(2,"0")}`}
-function stopHeroSlideshow(){clearInterval(heroTimer);heroTimer=null}
-function startHeroSlideshow(){stopHeroSlideshow();if(document.hidden||hero.matches(":hover")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;heroTimer=setInterval(()=>setHeroSlide(heroIndex+1),6000)}
-$("#hero-prev").onclick=()=>{setHeroSlide(heroIndex-1);startHeroSlideshow()};
-$("#hero-next").onclick=()=>{setHeroSlide(heroIndex+1);startHeroSlideshow()};
-hero.addEventListener("pointerenter",stopHeroSlideshow);
-hero.addEventListener("pointerleave",startHeroSlideshow);
-document.addEventListener("visibilitychange",startHeroSlideshow);
-startHeroSlideshow();
 $("#yr").textContent=new Date().getFullYear();
 $("#fm").onsubmit=e=>{e.preventDefault();const f=e.currentTarget,d=new FormData(f),body=`Nom : ${d.get("n")}\nE-mail : ${d.get("e")}\n\n${d.get("m")}`;$("#ok").style.display="block";location.href=`mailto:auprohada4@gmail.com?subject=${encodeURIComponent(d.get("s"))}&body=${encodeURIComponent(body)}`};
 $("#bg").onclick=()=>{const o=$("#lk").classList.toggle("open");$("#bg").setAttribute("aria-expanded",o)};
@@ -447,7 +431,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const 
 function reveal(){$$(".page.on .rv").forEach(e=>{e.classList.remove("in","done");io.observe(e)})}
 const ok=["accueil","apropos","ohada","activites","contact"];
 let cur=null,busy=false;
-function show(id){$$(".page").forEach(p=>p.classList.toggle("on",p.id===id));$$(".links a").forEach(a=>a.classList.toggle("on",a.dataset.p===id));$("#lk").classList.remove("open");$("#bg").setAttribute("aria-expanded","false");scrollTo(0,0);cur=id;if(id==="accueil")startHeroSlideshow();else stopHeroSlideshow();reveal()}
+function show(id){$$(".page").forEach(p=>p.classList.toggle("on",p.id===id));$$(".links a").forEach(a=>a.classList.toggle("on",a.dataset.p===id));$("#lk").classList.remove("open");$("#bg").setAttribute("aria-expanded","false");scrollTo(0,0);cur=id;reveal()}
 function route(first){let id=location.hash.slice(1);if(!ok.includes(id))id="accueil";if(first||id===cur)return show(id);
 if(busy)return;busy=true;const c=$("#cur"),o={duration:520,easing:"cubic-bezier(.77,0,.18,1)",fill:"forwards"};
 c.animate([{transform:"translateY(100%)"},{transform:"translateY(0)"}],o).finished.then(()=>{show(id);return c.animate([{transform:"translateY(0)"},{transform:"translateY(-100%)"}],{...o,delay:120}).finished}).then(()=>{busy=false;if(location.hash.slice(1)!==cur)route(false)})}
