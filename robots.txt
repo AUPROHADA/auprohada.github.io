@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://auprohada.github.io/sitemap.xml
+Sitemap: https://auprohada.github.io/sitemap.txt
