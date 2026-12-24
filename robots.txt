@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://auprohada.github.io/sitemap.xml
