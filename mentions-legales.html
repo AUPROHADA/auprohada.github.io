@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com; form-action 'self' mailto:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Mentions légales | AUPROHADA</title>
 <meta name="description" content="Mentions institutionnelles du site officiel de l’AUPROHADA.">
 <link rel="canonical" href="https://auprohada.github.io/mentions-legales.html">
 <link rel="stylesheet" href="legal.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="editorial.css">
 <link rel="icon" href="favicon.ico" type="image/x-icon">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
@@ -33,7 +36,18 @@
 <h2>Contenus et liens externes</h2>
 <p>Le site propose des informations institutionnelles et pédagogiques sur le droit OHADA. Les publications externes restent accessibles sur les sites de leurs éditeurs respectifs et sont soumises à leurs propres conditions.</p>
 </main>
-<footer class="legal-footer">© <span id="year"></span> AUPROHADA · <a href="index.html">Site officiel</a></footer>
-<script>document.getElementById("year").textContent=new Date().getFullYear()</script>
+<footer class="site-footer"><div class="site-footer-inner">
+<div class="site-footer-top">
+<div class="site-footer-brand"><a class="site-footer-logo" href="index.html#accueil"><img src="IMAGES/logo.jpg" alt="">AUPROHADA</a><p>Association Universitaire pour la Promotion du Droit OHADA.</p><p class="site-footer-tagline">Au service du droit des affaires en Afrique.</p><a class="site-footer-email" href="mailto:auprohada4@gmail.com">auprohada4@gmail.com</a></div>
+<nav class="site-footer-nav" aria-label="Liens de pied de page">
+<div><h2>Explorer</h2><a href="index.html#apropos">À propos</a><a href="index.html#ohada">L’OHADA</a><a href="index.html#activites">Activités</a><a href="index.html#contact">Contact</a></div>
+<div><h2>Actualités</h2><a href="actualites.html">Journal de l’AUPROHADA</a><a href="https://www.ohada.com/actualite.html?annonceur=auprohada" target="_blank" rel="noopener noreferrer">Publications sur OHADA.com ↗</a><a href="https://web.facebook.com/AUPROHADA" target="_blank" rel="noopener noreferrer">Facebook ↗</a></div>
+<div><h2>Informations</h2><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="conditions-utilisation.html">Conditions d’utilisation</a></div>
+</nav>
+</div>
+<div class="site-footer-bottom"><span>© <span data-current-year></span> AUPROHADA. Tous droits réservés.</span><a href="index.html#accueil">Retour en haut ↑</a></div>
+</div></footer>
+<script src="year.js" defer></script>
+<script src="image-viewer.js" defer></script>
 </body>
 </html>
