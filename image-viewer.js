@@ -17,7 +17,7 @@
   const counter = document.createElement("span");
   counter.className = "aup-lightbox-counter";
   counter.setAttribute("aria-live", "polite");
-  const closeButton = makeButton("Fermer la visualisation", "×", "aup-lightbox-close");
+  const closeButton = makeButton("Fermer la visualisation", "x", "aup-lightbox-close");
   toolbar.append(counter, closeButton);
 
   const stage = document.createElement("div");
@@ -29,8 +29,8 @@
   loading.className = "aup-lightbox-status";
   loading.textContent = "Chargement de l’image…";
   loading.setAttribute("role", "status");
-  const previousButton = makeButton("Image précédente", "‹", "aup-lightbox-previous");
-  const nextButton = makeButton("Image suivante", "›", "aup-lightbox-next");
+  const previousButton = makeButton("Image précédente", "arrow-left", "aup-lightbox-previous");
+  const nextButton = makeButton("Image suivante", "arrow-right", "aup-lightbox-next");
   stage.append(image, loading, previousButton, nextButton);
 
   const caption = document.createElement("div");
@@ -49,16 +49,28 @@
   let closeTimer = 0;
   let swipeStart = null;
 
-  function makeButton(label, symbol, className) {
+  function makeButton(label, iconName, className) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = className;
     button.setAttribute("aria-label", label);
-    if (className === "aup-lightbox-trigger") {
-      button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M4 4l7 7M15 20h5v-5m0 5-7-7M15 4h5v5m0-5-7 7M9 20H4v-5m0 5 7-7"/></svg>';
-    } else {
-      button.textContent = symbol;
-    }
+    const paths = {
+      x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+      "arrow-left": '<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
+      "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>'
+    };
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("class", "icon icon-20");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("fill", "none");
+    icon.setAttribute("stroke", "currentColor");
+    icon.setAttribute("stroke-width", "1.75");
+    icon.setAttribute("stroke-linecap", "round");
+    icon.setAttribute("stroke-linejoin", "round");
+    icon.setAttribute("aria-hidden", "true");
+    if (!paths[iconName]) throw new Error("Icône de visualisation inconnue : " + iconName);
+    icon.innerHTML = paths[iconName];
+    button.appendChild(icon);
     return button;
   }
 
@@ -83,34 +95,11 @@
     return Array.from(group.querySelectorAll("img")).filter(isEligible);
   }
 
-  function hostFor(link, imageElement) {
-    const newsImage = imageElement.closest(".news-image");
-    if (newsImage) return newsImage;
-    const publication = imageElement.closest(".publication");
-    if (publication) return publication;
-    const poster = imageElement.closest(".poster");
-    if (poster) return poster.parentElement;
-    return link.parentElement;
-  }
-
   function prepareImage(imageElement) {
     if (!isEligible(imageElement) || imageElement.dataset.lightboxPrepared) return;
     imageElement.dataset.lightboxPrepared = "true";
 
-    const link = imageElement.closest("a");
-    if (link) {
-      const host = hostFor(link, imageElement);
-      if (!host) return;
-      host.classList.add("aup-lightbox-host");
-      const button = makeButton("Afficher l’image en grand", "⤢", "aup-lightbox-trigger");
-      button.addEventListener("click", function (event) {
-        event.preventDefault();
-        event.stopPropagation();
-        openFor(imageElement, button);
-      });
-      host.appendChild(button);
-      return;
-    }
+    if (imageElement.closest("a")) return;
 
     imageElement.classList.add("aup-lightbox-clickable");
     imageElement.tabIndex = 0;
@@ -243,7 +232,7 @@
 
   document.addEventListener("pointerdown", function (event) {
     const trigger = event.target.closest
-      && event.target.closest(".aup-lightbox-trigger, img.aup-lightbox-clickable");
+      && event.target.closest("img.aup-lightbox-clickable");
     pointerScroll = trigger
       ? { trigger: trigger, position: { x: window.scrollX, y: window.scrollY }, time: Date.now() }
       : null;

@@ -22,13 +22,13 @@ window.AUPROHADA_PUBLICATIONS = [
         "heading": "",
         "paragraphs": [
           "Pour cette édition, trois intervenants prendront la parole autour de thématiques fondamentales :",
-          "⚖️ Maître KOUAMÉ KÉVIN nous éclairera sur l'architecture du droit OHADA et son rôle dans l'intégration économique africaine.",
-          "🎓 FÉLIX BAZAMÉ nous fera découvrir comment transformer le droit OHADA en un véritable terrain d'expérience et d'apprentissage étudiant.",
-          "📚 DIALLO ALY MOHAMED partagera des méthodes et techniques de travail indispensables pour réussir ses études de droit.",
+          "Maître KOUAMÉ KÉVIN nous éclairera sur l'architecture du droit OHADA et son rôle dans l'intégration économique africaine.",
+          "FÉLIX BAZAMÉ nous fera découvrir comment transformer le droit OHADA en un véritable terrain d'expérience et d'apprentissage étudiant.",
+          "DIALLO ALY MOHAMED partagera des méthodes et techniques de travail indispensables pour réussir ses études de droit.",
           "Trois regards, trois expériences et autant de clés pour mieux appréhender les exigences du parcours universitaire.",
-          "📅 Samedi 09 janvier 2027",
-          "🕗 08H00",
-          "📍 Université Nord-Sud, Campus Bonoumin"
+          "Samedi 09 janvier 2027",
+          "08H00",
+          "Université Nord-Sud, Campus Bonoumin"
         ]
       }
     ]

@@ -34,6 +34,33 @@
     return node;
   }
 
+  const iconPaths = {
+    "arrow-left": '<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
+    "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    "arrow-up-right": '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+    calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>'
+  };
+
+  function icon(name, className) {
+    if (!iconPaths[name]) throw new Error("Icône AUPROHADA inconnue : " + name);
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", className || "icon");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.75");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = iconPaths[name];
+    return svg;
+  }
+
+  function addIcon(node, name, className) {
+    node.appendChild(icon(name, className));
+    return node;
+  }
+
   function formatDate(value) {
     if (!value) return "";
     const date = new Date(value + "T00:00:00Z");
@@ -57,11 +84,12 @@
     return "actualites.html?article=" + encodeURIComponent(publication.slug);
   }
 
-  function externalLink(url, label, className) {
+  function externalLink(url, label, className, iconName) {
     const link = element("a", label, className);
     link.href = url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
+    if (iconName) addIcon(link, iconName, "icon " + (className && className.indexOf("button-bar") !== -1 ? "button-arrow" : "link-icon"));
     return link;
   }
 
@@ -103,9 +131,10 @@
       element("span", "Publication source : " + formatDate(featured.date)),
       element("span", "Événement annoncé : " + formatDate(featured.eventDate))
     );
-    const read = element("a", isUpcoming ? "Consulter l’annonce" : "Découvrir l’archive", "source-link button-bar");
+    const read = element("a", isUpcoming ? "Consulter l’annonce" : "Découvrir l’archive", "source-link button-bar button-primary");
     read.href = articleHref(featured);
-    const source = externalLink(featured.source, "Voir la publication originale ↗", "read button-bar");
+    addIcon(read, "arrow-right", "icon button-arrow");
+    const source = externalLink(featured.source, "Voir la publication originale", "read button-bar button-secondary");
     copy.append(eyebrow, heading, element("p", featured.summary), facts, read, source);
     container.append(poster, copy);
   }
@@ -164,8 +193,9 @@
     const title = element("a", publication.title);
     title.href = articleHref(publication);
     heading.appendChild(title);
-    const read = element("a", "Lire l’article", "read button-bar");
+    const read = element("a", "Lire l’article", "read button-bar button-card button-dark");
     read.href = articleHref(publication);
+    addIcon(read, "arrow-right", "icon button-arrow");
     copy.append(meta, heading, element("p", publication.summary), read);
     card.append(imageLink, copy);
     return card;
@@ -212,10 +242,11 @@
     if (!publication) return element("div");
     const link = element("a");
     link.href = articleHref(publication);
-    link.append(
-      element("span", label),
-      element("strong", publication.title)
-    );
+    link.append(element("span", label), element("strong", publication.title));
+    const iconContainer = element("span", null, "article-nav-icon");
+    iconContainer.setAttribute("aria-hidden", "true");
+    iconContainer.appendChild(icon(label === "Publication précédente" ? "arrow-left" : "arrow-right", "icon icon-20"));
+    link.appendChild(iconContainer);
     return link;
   }
 
@@ -254,6 +285,7 @@
       );
       const back = element("a", "Retour aux actualités", "article-back button-bar");
       back.href = "actualites.html";
+      addIcon(back, "arrow-right", "icon button-arrow");
       missing.appendChild(back);
       articleView.replaceChildren(missing);
       journal.hidden = true;
@@ -283,11 +315,35 @@
     figure.appendChild(element("figcaption", publication.imageAlt || publication.title));
 
     const aside = element("aside", null, "article-aside");
+    const publishedDate = element("div", null, "article-date-card");
+    const publishedIcon = element("span", null, "article-date-icon");
+    publishedIcon.setAttribute("aria-hidden", "true");
+    publishedIcon.appendChild(icon("calendar", "icon icon-16"));
+    publishedDate.appendChild(publishedIcon);
+    publishedDate.appendChild(element("span", "Publié le", "article-date-label"));
+    const publishedTime = element("time", formatDate(publication.date), "article-date-value");
+    publishedTime.dateTime = publication.date;
+    publishedDate.appendChild(publishedTime);
+
+    const eventDate = element("div", null, "article-date-card article-event-date");
+    const eventIcon = element("span", null, "article-date-icon");
+    eventIcon.setAttribute("aria-hidden", "true");
+    eventIcon.appendChild(icon("calendar", "icon icon-16"));
+    eventDate.appendChild(eventIcon);
+    if (publication.eventDate) {
+      eventDate.appendChild(element("span", "Date annoncée", "article-date-label"));
+      const eventTime = element("time", formatDate(publication.eventDate), "article-date-value");
+      eventTime.dateTime = publication.eventDate;
+      eventDate.appendChild(eventTime);
+    } else {
+      eventDate.appendChild(element("span", "Publication d’actualité", "article-date-label"));
+    }
+
     aside.append(
-      element("div", "Publié le " + formatDate(publication.date)),
-      element("div", publication.eventDate ? "Date annoncée : " + formatDate(publication.eventDate) : "Publication d’actualité")
+      publishedDate,
+      eventDate
     );
-    aside.appendChild(externalLink(publication.source, "Consulter la publication originale ↗", "button-bar"));
+    aside.appendChild(externalLink(publication.source, "Consulter la publication originale", "button-bar button-dark", "arrow-up-right"));
     const layout = element("div", null, "article-layout");
     const body = element("div", null, "article-body");
     if (!publication.fullText) {
@@ -350,6 +406,7 @@
 
     const back = element("a", "Retour aux actualités", "article-back button-bar");
     back.href = "actualites.html";
+    addIcon(back, "arrow-right", "icon button-arrow");
     parts.push(back);
     articleView.replaceChildren.apply(articleView, parts);
     journal.hidden = true;

@@ -9,6 +9,20 @@
     return;
   }
 
+  function addArrow(link) {
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("class", "icon button-arrow");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("fill", "none");
+    icon.setAttribute("stroke", "currentColor");
+    icon.setAttribute("stroke-width", "1.75");
+    icon.setAttribute("stroke-linecap", "round");
+    icon.setAttribute("stroke-linejoin", "round");
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML = '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>';
+    link.appendChild(icon);
+  }
+
   function formatDate(value) {
     const date = new Date(value + "T00:00:00Z");
     return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat("fr-FR", {
@@ -50,9 +64,10 @@
     const summary = document.createElement("p");
     summary.textContent = upcomingActivity.summary;
     const read = document.createElement("a");
-    read.className = "text-link button-bar";
+    read.className = "text-link button-bar button-card button-dark";
     read.href = imageLink.href;
-    read.textContent = "Consulter l’annonce ↗";
+    read.textContent = "Lire l’article";
+    addArrow(read);
     card.append(imageLink, heading, summary, read);
     activities.prepend(card);
   }
@@ -91,9 +106,10 @@
     const summary = document.createElement("p");
     summary.textContent = item.summary;
     const read = document.createElement("a");
-    read.className = "text-link button-bar";
+    read.className = "text-link button-bar button-card button-dark";
     read.href = imageLink.href;
     read.textContent = "Lire l’article";
+    addArrow(read);
     body.append(meta, heading, summary, read);
     card.append(imageWrap, body);
     container.appendChild(card);

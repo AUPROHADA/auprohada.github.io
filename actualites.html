@@ -37,7 +37,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .search.open input{opacity:1;visibility:visible;transform:scaleX(1)}
 .search-toggle{position:absolute;z-index:1;right:0;top:0;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer}
 .search-toggle:hover,.search.open .search-toggle{background:var(--ink);color:#fff}
-.search-toggle svg{width:19px;height:19px}
+.search-toggle svg{width:20px;height:20px}
 .join{padding:10px 16px;border-radius:99px;background:var(--orange);color:#fff;font-size:.84rem;font-weight:800}
 .intro{display:grid;grid-template-columns:1.2fr .8fr;gap:46px;align-items:center;padding:68px 0 44px}
 .intro-copy h1{max-width:760px}
@@ -141,9 +141,9 @@ h1 em{color:var(--orange);font-style:normal}
 <form class="search" id="publication-search" role="search">
 <label for="publication-query" hidden>Rechercher dans les publications</label>
 <input id="publication-query" type="search" placeholder="Rechercher une publication…" aria-label="Rechercher dans les publications">
-<button class="search-toggle" id="search-toggle" type="button" aria-label="Ouvrir la recherche" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+<button class="search-toggle button-secondary" id="search-toggle" type="button" aria-label="Ouvrir la recherche" aria-expanded="false"><svg class="icon icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
 </form>
-<a class="join" href="index.html#contact">Nous contacter</a>
+<a class="join button-primary" href="index.html#contact">Nous contacter<svg class="icon button-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
 </header>
 
 <main class="wrap">
@@ -152,7 +152,7 @@ h1 em{color:var(--orange);font-style:normal}
 <div class="intro-copy"><span class="eyebrow">Actualités · activités · initiatives</span><h1>Le journal de <em>l’AUPROHADA</em></h1><p class="dek">L’information au cœur de notre engagement.</p><p>Découvrez les actualités de l’association, les activités de nos sections universitaires, les rencontres scientifiques, les initiatives académiques et les événements qui contribuent au rayonnement du droit OHADA.</p></div>
 <div class="intro-image"><img src="IMAGES/Photo de couverture.jpg" alt="Rencontre institutionnelle de l’AUPROHADA" loading="eager"></div>
 </section>
-<aside class="source-note"><a href="https://www.ohada.com/actualite.html?annonceur=auprohada" target="_blank" rel="noopener noreferrer">Publications AUPROHADA sur OHADA.com ↗</a></aside>
+<aside class="source-note"><a href="https://www.ohada.com/actualite.html?annonceur=auprohada" target="_blank" rel="noopener noreferrer">Publications AUPROHADA sur OHADA.com <svg class="icon link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></aside>
 <section class="featured" id="featured-publication" aria-label="Publication à la une"></section>
 <section aria-labelledby="recent-title">
 <div class="section-heading"><div><span class="eyebrow">Le fil des publications</span><h2 id="recent-title">Les actualités, en actes</h2></div><p>Les publications sont classées de la plus récente à la plus ancienne. Sélectionnez une catégorie ou recherchez un mot-clé.</p></div>
@@ -160,22 +160,22 @@ h1 em{color:var(--orange);font-style:normal}
 <div class="result-count" id="result-count" role="status" aria-live="polite"></div>
 <div class="grid" id="publication-list"></div>
 <p class="no-results" id="no-results" role="status">Aucune publication ne correspond à votre recherche.</p>
-<button class="load-more" id="load-more" type="button">Charger davantage</button>
+<button class="load-more" id="load-more" type="button">Charger davantage<svg class="icon button-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
 </section>
-<aside class="social"><div><h2>Suivre les activités de l’association</h2><p>Les annonces et informations de l’AUPROHADA sont également partagées sur ses réseaux.</p></div><a href="https://web.facebook.com/AUPROHADA" target="_blank" rel="noopener noreferrer">Page Facebook de l’AUPROHADA ↗</a></aside>
+<aside class="social"><div><h2>Suivre les activités de l’association</h2><p>Les annonces et informations de l’AUPROHADA sont également partagées sur ses réseaux.</p></div><a href="https://web.facebook.com/AUPROHADA" target="_blank" rel="noopener noreferrer">Page Facebook de l’AUPROHADA <svg class="icon link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></aside>
 </div>
 <article class="article-view" id="article-view" hidden></article>
 </main>
 <footer class="site-footer"><div class="site-footer-inner">
 <div class="site-footer-top">
-<div class="site-footer-brand"><a class="site-footer-logo" href="index.html#accueil"><img src="IMAGES/logo.jpg" alt="">AUPROHADA</a><p>Association Universitaire pour la Promotion du Droit OHADA.</p><p class="site-footer-tagline">Au service du droit des affaires en Afrique.</p><a class="site-footer-email" href="mailto:auprohada4@gmail.com">auprohada4@gmail.com</a></div>
+<div class="site-footer-brand"><a class="site-footer-logo" href="index.html#accueil"><img src="IMAGES/logo.jpg" alt="">AUPROHADA</a><p>Association Universitaire pour la Promotion du Droit OHADA.</p><a class="site-footer-email" href="mailto:auprohada4@gmail.com">auprohada4@gmail.com</a></div>
 <nav class="site-footer-nav" aria-label="Liens de pied de page">
 <div><h2>Explorer</h2><a href="index.html#apropos">À propos</a><a href="index.html#ohada">L’OHADA</a><a href="index.html#activites">Activités</a><a href="index.html#contact">Contact</a></div>
-<div><h2>Actualités</h2><a href="actualites.html">Journal de l’AUPROHADA</a><a href="https://www.ohada.com/actualite.html?annonceur=auprohada" target="_blank" rel="noopener noreferrer">Publications sur OHADA.com ↗</a><a href="https://web.facebook.com/AUPROHADA" target="_blank" rel="noopener noreferrer">Facebook ↗</a></div>
+<div><h2>Actualités</h2><a href="actualites.html">Journal de l’AUPROHADA</a><a href="https://www.ohada.com/actualite.html?annonceur=auprohada" target="_blank" rel="noopener noreferrer">Publications sur OHADA.com <svg class="icon icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a href="https://web.facebook.com/AUPROHADA" target="_blank" rel="noopener noreferrer">Facebook <svg class="icon icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
 <div><h2>Informations</h2><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="conditions-utilisation.html">Conditions d’utilisation</a></div>
 </nav>
 </div>
-<div class="site-footer-bottom"><span>© <span data-current-year></span> AUPROHADA. Tous droits réservés.</span><a href="index.html#accueil">Retour en haut ↑</a></div>
+<div class="site-footer-bottom"><span>© <span data-current-year></span> AUPROHADA. Tous droits réservés.</span><a href="index.html#accueil">Retour en haut <svg class="icon icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a></div>
 </div></footer>
 <script src="publications.js" defer></script>
 <script src="actualites.js" defer></script>
