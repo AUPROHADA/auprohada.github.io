@@ -176,6 +176,88 @@
     return categoryMatches && terms.every(function (term) { return text.includes(term); });
   }
 
+  function renderCarousel() {
+    const track = document.getElementById("news-carousel-track");
+    const dots = document.getElementById("carousel-dots");
+    const previous = document.getElementById("carousel-prev");
+    const next = document.getElementById("carousel-next");
+    if (!track || !dots || !previous || !next) return;
+
+    const items = publications.slice(0, 9);
+    track.replaceChildren();
+    dots.replaceChildren();
+    items.forEach(function (publication, index) {
+      const card = element("article", null, "carousel-card");
+      const imageLink = element("a", null, "carousel-card-image");
+      imageLink.href = articleHref(publication);
+      imageLink.setAttribute("aria-label", "Lire : " + publication.title);
+      addImage(imageLink, publication, "");
+
+      const copy = element("div", null, "carousel-card-copy");
+      const meta = element("div", publication.category + " · " + formatDate(publication.date), "pub-meta");
+      const heading = element("h3");
+      const title = element("a", publication.title);
+      title.href = articleHref(publication);
+      heading.appendChild(title);
+      const link = element("a", "Lire l’actualité", "carousel-card-link");
+      link.href = articleHref(publication);
+      addIcon(link, "arrow-right", "icon button-arrow");
+      copy.append(meta, heading, element("p", publication.summary), link);
+      card.append(imageLink, copy);
+      track.appendChild(card);
+
+      const dot = element("button", null, "carousel-dot");
+      dot.type = "button";
+      dot.setAttribute("aria-label", "Afficher l’actualité " + (index + 1));
+      dot.setAttribute("aria-current", String(index === 0));
+      dot.addEventListener("click", function () {
+        card.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+      });
+      dots.appendChild(dot);
+    });
+
+    let timer = null;
+    let position = 0;
+    function updateDots() {
+      const cards = Array.from(track.children);
+      const cardWidth = cards[0] ? cards[0].getBoundingClientRect().width + 18 : 1;
+      position = Math.max(0, Math.round(track.scrollLeft / cardWidth));
+      Array.from(dots.children).forEach(function (dot, index) {
+        dot.setAttribute("aria-current", String(index === position));
+      });
+    }
+    function go(direction) {
+      const cards = Array.from(track.children);
+      if (!cards.length) return;
+      position = Math.max(0, Math.min(cards.length - 1, position + direction));
+      cards[position].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+      updateDots();
+    }
+    function stopTimer() {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+    }
+    function startTimer() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      stopTimer();
+      timer = window.setInterval(function () {
+        const cards = Array.from(track.children);
+        if (!cards.length) return;
+        position = position >= cards.length - 1 ? 0 : position + 1;
+        cards[position].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+        updateDots();
+      }, 5000);
+    }
+    previous.addEventListener("click", function () { go(-1); startTimer(); });
+    next.addEventListener("click", function () { go(1); startTimer(); });
+    track.addEventListener("scroll", updateDots, { passive: true });
+    track.addEventListener("mouseenter", stopTimer);
+    track.addEventListener("mouseleave", startTimer);
+    track.addEventListener("focusin", stopTimer);
+    track.addEventListener("focusout", startTimer);
+    startTimer();
+  }
+
   function renderCard(publication) {
     const card = element("article", null, "publication");
     const imageLink = element("a");
@@ -438,6 +520,7 @@
     }
 
     renderFeatured();
+    renderCarousel();
     renderFilters();
     renderList();
 

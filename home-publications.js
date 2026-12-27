@@ -114,4 +114,27 @@
     card.append(imageWrap, body);
     container.appendChild(card);
   });
+
+  const previous = document.getElementById("home-news-prev");
+  const next = document.getElementById("home-news-next");
+  let homeNewsPosition = 0;
+  function moveHomeNews(direction) {
+    const cards = Array.from(container.children);
+    if (!cards.length) return;
+    homeNewsPosition = Math.max(0, Math.min(cards.length - 1, homeNewsPosition + direction));
+    cards[homeNewsPosition].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+  }
+  if (previous) previous.addEventListener("click", function () { moveHomeNews(-1); });
+  if (next) next.addEventListener("click", function () { moveHomeNews(1); });
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && container.children.length > 1) {
+    window.setInterval(function () {
+      moveHomeNews(1);
+      if (homeNewsPosition === container.children.length - 1) {
+        window.setTimeout(function () {
+          homeNewsPosition = -1;
+          moveHomeNews(1);
+        }, 100);
+      }
+    }, 6000);
+  }
 }());
