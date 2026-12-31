@@ -7,7 +7,7 @@
 <meta name="description" content="AUPROHADA, Association Universitaire pour la Promotion de l'OHADA, créée le 31 janvier 2017 à l'UFHB Cocody.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;border-radius:0!important}
+*{margin:0;padding:0;box-sizing:border-box}
 html,body{overflow-x:hidden;max-width:100%}img{max-width:100%}
 :root{--blue:#111111;--yellow:#f9c100;--orange:#ff7a00;--navy:#071a33;--ease:cubic-bezier(.32,.72,0,1)}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#222;font-size:16px}
@@ -178,6 +178,23 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 .galleryGrid{grid-template-columns:1fr}.gItem:nth-child(1){grid-column:span 1}
 }
 
+
+/* Identité visuelle : rétablissement des formes et accents graphiques */
+:root{--shape-radius:12px;--pill-radius:999px}
+.tag{border-radius:4px!important;letter-spacing:.055em;padding:6px 12px;box-shadow:3px 3px 0 rgba(7,26,51,.10)}
+.kicker{position:relative;display:inline-flex;align-items:center;gap:10px}
+.secHead h2{border-radius:0 8px 0 0!important;position:relative}
+.secHead h2:after{content:"";position:absolute;right:-9px;top:0;border-top:9px solid var(--yellow);border-right:9px solid transparent}
+.btn,.btnYellow,.btnOutline,.downloadBtn,.searchBtn,.bellBtn{border-radius:5px!important}
+.acteIcon,.videoBtn i{border-radius:12px 3px 12px 3px!important}
+.acteCard,.card,.factorCard,.proService,.notifPanel,.navDropMenu{border-radius:10px!important}
+.card img,.gItem img,.proImage img,.aboutPhoto img{border-radius:10px 10px 0 0!important}
+input,select,textarea{border-radius:6px!important}
+.langBtn{border-radius:4px!important}
+.articleParagraph:first-of-type::first-letter{font-size:1.18em;font-weight:800;color:var(--orange)}
+.articleParagraph{position:relative}
+.articleParagraph + .articleParagraph{padding-left:18px;border-left:3px solid rgba(249,193,0,.45)}
+
 /* Refonte sobre du menu et animations de présentation */
 .menuBar{align-items:stretch;gap:6px;padding:0 4%;border-bottom:2px solid var(--yellow)}
 .menuBar>a,.navDropTrigger{min-height:54px;padding:0 17px;font-size:12px;letter-spacing:.045em;font-weight:800;color:#252525;display:flex;align-items:center;gap:9px;text-decoration:none;background:transparent;border:0;white-space:nowrap;transition:color .25s ease,background .25s ease}
@@ -192,8 +209,6 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 .memberNav:hover{background:var(--yellow)!important;color:#111!important}
 .newsBranch{align-items:end;padding-bottom:10px}.newsBranch>div{display:grid;gap:7px}.newsBranch .kicker{color:#9a7600}.newsBranch h2{margin:0}
 .articleParagraph{font-size:16px;color:#454545;line-height:1.95;margin:0 0 22px;text-align:justify}
-.articleSignature{display:grid;gap:6px;border-left:4px solid var(--yellow);padding:16px 20px;margin:34px 0;background:#f8f8f6;color:#555}
-.articleSignature strong{color:#171717;letter-spacing:.08em}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s var(--ease)}
 .reveal.is-visible{opacity:1;transform:translateY(0)}
 .card,.acteCard,.factorCard,.proService{transition:transform .35s var(--ease),box-shadow .35s ease,border-color .35s ease}
@@ -253,8 +268,8 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 <div class="wrap">
 <div class="secHead"><h2>À la une</h2><a onclick="go('actus')">Tout voir →</a></div>
 <div class="grid2">
-<article class="card affiche" onclick="openLightbox('IMAGES/affiche-akwaba-09-janvier.webp','AKWABA - 09 janvier 2027')">
-<img src="IMAGES/affiche-akwaba-09-janvier.webp" alt="Affiche AKWABA, cérémonie d'accueil des nouveaux bacheliers, 09 janvier 2027">
+<article class="card affiche" onclick="openLightbox('939709387_1886204942723485_4185513213850338988_n.webp','AKWABA - 09 janvier 2027')">
+<img src="939709387_1886204942723485_4185513213850338988_n.webp" alt="Affiche AKWABA, cérémonie d'accueil des nouveaux bacheliers, 09 janvier 2027">
 <span class="tag">Événement</span>
 <h3>AKWABA, cérémonie d'accueil des nouveaux bacheliers</h3>
 <p>Un rendez-vous consacré à l’accueil des nouveaux bacheliers et à leur découverte de la vie universitaire. L’affiche peut être ouverte en grand format pour consulter les informations de l’événement.</p>
@@ -565,9 +580,9 @@ const photos=[
 "IMAGES/499502606_1153641000137939_1989514041856282511_n.jpg",
 "IMAGES/499545453_1154316950070344_5346061862304732221_n.jpg",
 "IMAGES/705958315_1477171934451509_2564470403790366706_n.jpg",
-"IMAGES/affiche-akwaba-09-janvier.webp"];
+"939709387_1886204942723485_4185513213850338988_n.webp"];
 const data=[
-{t:"AKWABA, cérémonie d'accueil des nouveaux bacheliers",c:"Actualité",img:"IMAGES/affiche-akwaba-09-janvier.webp",d:"L’AUPROHADA, à travers sa section de l’Université Nord-Sud, place l’accueil et l’accompagnement des nouveaux étudiants au cœur de cette rencontre intitulée AKWABA. L’entrée à l’université constitue une étape importante : elle implique de nouveaux rythmes de travail, une plus grande autonomie, des exigences méthodologiques et la découverte progressive des codes de la vie académique. Cette cérémonie a pour vocation d’offrir aux nouveaux bacheliers un premier cadre d’échange, de repères et d’encouragement.\n\nLes interventions annoncées abordent plusieurs dimensions complémentaires : l’architecture du droit OHADA et sa contribution à l’intégration économique, la place de l’expérience étudiante dans la découverte du droit des affaires, ainsi que les méthodes de travail et les attitudes qui aident à construire un parcours universitaire solide. Les échanges doivent permettre aux participants de mieux comprendre les possibilités offertes par leur environnement universitaire et de poser les premières bases d’un engagement réfléchi dans leurs études.\n\nLa rencontre est annoncée à l’Université Nord-Sud, Campus Bonoumin, dans la salle Hamed Bakayoko. Les informations pratiques et les modalités d’inscription sont communiquées par les organisateurs. Pour toute précision, l’infoline indiquée est le 0102035956."},
+{t:"AKWABA, cérémonie d'accueil des nouveaux bacheliers",c:"Actualité",img:"939709387_1886204942723485_4185513213850338988_n.webp",d:"L’AUPROHADA, à travers sa section de l’Université Nord-Sud, place l’accueil et l’accompagnement des nouveaux étudiants au cœur de cette rencontre intitulée AKWABA. L’entrée à l’université constitue une étape importante : elle implique de nouveaux rythmes de travail, une plus grande autonomie, des exigences méthodologiques et la découverte progressive des codes de la vie académique. Cette cérémonie a pour vocation d’offrir aux nouveaux bacheliers un premier cadre d’échange, de repères et d’encouragement.\n\nLes interventions annoncées abordent plusieurs dimensions complémentaires : l’architecture du droit OHADA et sa contribution à l’intégration économique, la place de l’expérience étudiante dans la découverte du droit des affaires, ainsi que les méthodes de travail et les attitudes qui aident à construire un parcours universitaire solide. Les échanges doivent permettre aux participants de mieux comprendre les possibilités offertes par leur environnement universitaire et de poser les premières bases d’un engagement réfléchi dans leurs études.\n\nLa rencontre est annoncée à l’Université Nord-Sud, Campus Bonoumin, dans la salle Hamed Bakayoko. Les informations pratiques et les modalités d’inscription sont communiquées par les organisateurs. Pour toute précision, l’infoline indiquée est le 0102035956."},
 {t:"Formation en création de société en droit OHADA à l’UFHB",c:"Formation",img:photos[1],d:"Comprendre la création d’une société commerciale suppose de dépasser la simple mémorisation des dispositions applicables. Cette formation propose d’aborder le parcours de constitution d’une entreprise à travers les principales questions juridiques qui se posent au porteur de projet : choix de la forme sociale, identification des associés, détermination des apports, organisation de la direction et préparation des documents constitutifs.\n\nL’objectif pédagogique est de mettre les participants en situation de raisonner à partir d’un projet concret. Ils sont amenés à identifier les informations nécessaires, à distinguer les exigences propres aux différentes formes sociales et à comprendre les conséquences des choix opérés lors de la constitution. La démarche permet de relier les règles de l’Acte uniforme relatif au droit des sociétés commerciales et du groupement d’intérêt économique aux besoins pratiques des entrepreneurs et des professionnels qui les accompagnent.\n\nÀ travers ce type d’atelier, l’AUPROHADA encourage une formation juridique active, fondée sur l’analyse, la discussion et la résolution de situations pratiques."},
 {t:"7e édition de la Semaine OHADA à Abidjan",c:"Actualité",img:photos[2],d:"La Semaine OHADA constitue un temps fort de rencontre, de réflexion et de valorisation des compétences étudiantes autour du droit des affaires harmonisé. Sa septième édition, annoncée à Abidjan du 12 au 16 mai 2026, s’inscrit dans cette volonté de faire connaître les instruments juridiques de l’OHADA et de favoriser leur appropriation par les étudiants, les universitaires et les praticiens.\n\nAu programme figurent notamment des activités de réflexion et de confrontation intellectuelle, dont le Crack en droit OHADA et les exercices de plaidoirie. Ces formats invitent les participants à mobiliser leurs connaissances, à travailler sur des problématiques juridiques, à structurer une argumentation et à présenter leurs analyses avec clarté. Ils contribuent également à développer l’esprit d’équipe, la discipline de recherche et la confiance dans la prise de parole.\n\nAu-delà de la compétition, la Semaine OHADA est un espace de transmission. Elle favorise les échanges entre établissements, le dialogue avec les professionnels et la mise en lumière de l’engagement des sections universitaires dans la promotion du droit OHADA."},
 {t:"Concours de plaidoirie et Crack OHADA",c:"Concours",img:photos[3],d:"Les concours de plaidoirie et le Crack en droit OHADA occupent une place particulière dans la formation des étudiants. Ils offrent un cadre stimulant dans lequel les connaissances acquises en cours sont mises à l’épreuve de situations qui exigent méthode, précision et capacité de conviction. Le participant doit comprendre les faits, identifier les questions de droit, rechercher les règles pertinentes et construire une réponse cohérente.\n\nLa plaidoirie développe la capacité à défendre une position juridique de manière structurée, à sélectionner les arguments utiles et à répondre aux objections. Le Crack en droit OHADA, quant à lui, valorise la maîtrise des notions, la rapidité de mobilisation des connaissances et la précision des réponses. Ces exercices complémentaires favorisent une relation plus active aux textes et à la jurisprudence.\n\nL’AUPROHADA encourage ainsi une culture de l’excellence qui ne se réduit pas au résultat d’une compétition : elle repose sur la préparation, la persévérance, le respect du contradictoire et le goût du travail bien fait."},
@@ -587,16 +602,16 @@ function openLightbox(src,title){lbImg.src=src;lbTitle.textContent=title;lightbo
 function closeLightbox(){lightbox.style.display='none'}
 lightbox.addEventListener('click',e=>{if(e.target.id==='lightbox')closeLightbox()});
 const actes=[
-["fa-building","Sociétés commerciales et GIE","Création, fonctionnement et dissolution des sociétés commerciales et des groupements d'intérêt économique."],
-["fa-store","Droit commercial général","Commerçants, fonds de commerce, bail commercial et intermédiaires de commerce."],
-["fa-shield-halved","Sûretés","Caution, hypothèque, gage et autres garanties qui sécurisent le crédit."],
-["fa-gavel","Procédures simplifiées et voies d'exécution","Recouvrement des créances et voies d'exécution dans l'espace OHADA."],
-["fa-scale-balanced","Arbitrage","Régler les litiges d'affaires hors tribunaux, avec l'appui de la CCJA."],
-["fa-calculator","Comptabilité SYSCOHADA","Tenue des comptes des entreprises selon le référentiel comptable OHADA."],
-["fa-people-group","Sociétés coopératives","Organisation et fonctionnement des sociétés coopératives."],
-["fa-truck-fast","Transport de marchandises par route","Contrat de transport de marchandises par route dans l'espace OHADA."],
-["fa-file-contract","Médiation","Règlement amiable des différends par la médiation."]];
-function acteCard(a){return `<article class="acteCard"><div class="acteIcon"><i class="fa-solid ${a[0]}"></i></div><span class="tag">Acte Uniforme</span><h3>${a[1]}</h3><p>${a[2]}</p><a class="downloadBtn" href="https://www.ohada.com/textes-ohada/actes-uniformes.html" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i>TÉLÉCHARGER LE TEXTE</a></article>`}
+["fa-building","Sociétés commerciales et GIE","Création, fonctionnement et dissolution des sociétés commerciales et des groupements d'intérêt économique.","https://biblio.ohada.org/pmb/opac_css/doc_num.php?explnum_id=485","AUSCGIE.pdf"],
+["fa-store","Droit commercial général","Commerçants, fonds de commerce, bail commercial et intermédiaires de commerce.","https://biblio.ohada.org/pmb/opac_css/doc_num.php?explnum_id=481","AUDCG.pdf"],
+["fa-shield-halved","Sûretés","Caution, hypothèque, gage et autres garanties qui sécurisent le crédit.","https://biblio.ohada.org/pmb/opac_css/doc_num.php?explnum_id=483","AUDS.pdf"],
+["fa-gavel","Procédures simplifiées et voies d'exécution","Recouvrement des créances et voies d'exécution dans l'espace OHADA.","https://biblio.ohada.org/doc_num.php?explnum_id=5800","AUPSRVE-2023.pdf"],
+["fa-scale-balanced","Arbitrage","Régler les litiges d'affaires hors tribunaux, avec l'appui de la CCJA.","https://biblio.ohada.org/pmb/opac_css/doc_num.php?explnum_id=480","AUA.pdf"],
+["fa-calculator","Comptabilité SYSCOHADA","Tenue des comptes des entreprises selon le référentiel comptable OHADA.","https://www.ohada.com/textes-ohada/actes-uniformes.html?download=pdf&langue=fr&texte=AUDCIF-2017_fr","AUDCIF-SYSCOHADA.pdf"],
+["fa-people-group","Sociétés coopératives","Organisation et fonctionnement des sociétés coopératives.","https://biblio.ohada.org/pmb/opac_css/doc_num.php?explnum_id=487","AUSCOOP.pdf"],
+["fa-truck-fast","Transport de marchandises par route","Contrat de transport de marchandises par route dans l'espace OHADA.","https://biblio.ohada.org/pmb/opac_css/doc_num.php?explnum_id=479","AUDTMR.pdf"],
+["fa-file-contract","Médiation","Règlement amiable des différends par la médiation.","https://www.ohada.org/attachments/article/2292/Acte-Uniforme-sur-la-Mediation.pdf","AUM.pdf"]];
+function acteCard(a){return `<article class="acteCard"><div class="acteIcon"><i class="fa-solid ${a[0]}"></i></div><span class="tag">Acte Uniforme</span><h3>${a[1]}</h3><p>${a[2]}</p><a class="downloadBtn" href="${a[3]}" download="${a[4]}" aria-label="Télécharger ${a[1]} au format PDF"><i class="fa-solid fa-download"></i>TÉLÉCHARGER LE PDF</a></article>`}
 actesGrid.innerHTML=actes.map(acteCard).join("");
 homeActes.innerHTML=actes.slice(0,3).map(acteCard).join("");
 const sections=[
@@ -608,7 +623,7 @@ const sections=[
 ["AUPROHADA-IUA","Institut Universitaire d'Abidjan","Abidjan","Formations, concours de plaidoirie et activités de la section."]];
 sectionList.innerHTML=sections.map(s=>`<article class="card"><span class="tag">${s[2]}</span><h3>${s[0]}</h3><p><b>${s[1]}</b></p><p>${s[3]}</p></article>`).join("");
 teamGrid.innerHTML=[["Bureau Exécutif National","Coordination nationale des activités"],["Réseau Professionnel","Étudiants, anciens membres et professionnels"],["Présidents de sections","18 campus universitaires représentés"]].map((m,i)=>`<div class="member"><img class="avatar" src="${photos[i+1]}" alt=""><h3>${m[0]}</h3><p style="color:#888;text-align:center">${m[1]}</p></div>`).join("");
-function openArticle(i){const a=data[i];rTitle.textContent=a.t;rImg.src=a.img;rMeta.textContent=`AUPROHADA • ${a.c}`;rText.innerHTML=a.d.split("\n\n").map(par=>`<p class="articleParagraph">${par}</p>`).join("")+`<div class="articleSignature"><strong>AUPROHADA</strong><span>Au service de la promotion du droit OHADA et de l’excellence juridique.</span></div>`;go('article')}
+function openArticle(i){const a=data[i];rTitle.textContent=a.t;rImg.src=a.img;rMeta.textContent=`AUPROHADA • ${a.c}`;rText.innerHTML=a.d.split("\n\n").map(par=>`<p class="articleParagraph">${par}</p>`).join("");go('article')}
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('on',a.dataset.p===id));if(id!=='article')lastPage=id;searchBar.classList.remove('open');scrollTo(0,0)}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
 function toggleSearch(){searchBar.classList.toggle('open');if(searchBar.classList.contains('open'))globalSearch.focus()}
