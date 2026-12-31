@@ -36,11 +36,11 @@ header{position:sticky;top:0;z-index:999;box-shadow:0 6px 24px rgba(7,26,51,.10)
 .constructionHero:after{content:'';position:absolute;inset:0;background:rgba(7,26,51,.72)}
 .constructionHeroText{position:relative;z-index:2;max-width:1240px;margin:auto;padding:86px 4% 74px;color:#fff}
 .kicker{letter-spacing:3px;font-size:11px;font-weight:800;text-transform:uppercase;text-align:left}
-.constructionHeroText .kicker{color:var(--orange)}
-.constructionHeroText .kicker:before{content:'';display:inline-block;width:34px;height:3px;background:var(--orange);vertical-align:middle;margin-right:12px}
-.constructionHeroText h1{font-size:clamp(30px,5.2vw,54px);line-height:1.12;color:var(--orange);text-transform:uppercase;max-width:15ch;margin:16px 0}
+.constructionHeroText .kicker{color:var(--yellow)}
+.constructionHeroText .kicker:before{content:'';display:inline-block;width:34px;height:3px;background:var(--yellow);vertical-align:middle;margin-right:12px}
+.constructionHeroText h1{font-size:clamp(30px,5.2vw,54px);line-height:1.12;color:var(--yellow);text-transform:uppercase;max-width:15ch;margin:16px 0}
 .constructionHeroText h1 span{color:#fff}
-.constructionHeroText p{max-width:52ch;color:#ffd9b8;font-size:15px;text-align:left}
+.constructionHeroText p{max-width:62ch;color:#f4f1e8;font-size:15px;text-align:left}
 .constructionBtns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
 .btn{background:#111;color:#fff;border:none;padding:13px 22px;font-weight:700;cursor:pointer}.btn:hover{background:var(--yellow);color:#111}
 .btnYellow{background:var(--yellow);color:#111;border:2px solid var(--yellow);padding:14px 28px;font-weight:900;font-size:13px;letter-spacing:.5px;cursor:pointer}
@@ -177,6 +177,37 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 .contactCols{gap:12px}.contactLine{font-size:11px}.footerSlogan{letter-spacing:2.5px}
 .galleryGrid{grid-template-columns:1fr}.gItem:nth-child(1){grid-column:span 1}
 }
+
+/* Refonte sobre du menu et animations de présentation */
+.menuBar{align-items:stretch;gap:6px;padding:0 4%;border-bottom:2px solid var(--yellow)}
+.menuBar>a,.navDropTrigger{min-height:54px;padding:0 17px;font-size:12px;letter-spacing:.045em;font-weight:800;color:#252525;display:flex;align-items:center;gap:9px;text-decoration:none;background:transparent;border:0;white-space:nowrap;transition:color .25s ease,background .25s ease}
+.menuBar>a:hover,.navDropTrigger:hover{color:#b68b00;background:#fbf8ec}
+.menuBar>a.on{background:#171717;color:var(--yellow)}
+.navDrop{position:relative;display:flex;align-items:stretch}
+.navDropMenu{position:absolute;top:100%;left:0;min-width:230px;padding:9px;background:#fff;box-shadow:0 18px 45px rgba(7,26,51,.16);border-top:3px solid var(--yellow);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .22s ease,transform .22s ease,visibility .22s;z-index:1001}
+.navDrop:hover .navDropMenu,.navDrop:focus-within .navDropMenu,.navDropMenu.touchOpen{opacity:1;visibility:visible;transform:translateY(0)}
+.navDropMenu a{display:block;padding:12px 14px;color:#333;font-size:13px;font-weight:700;white-space:normal}
+.navDropMenu a:hover{background:#f8f5e9;color:#9a7600}
+.memberNav{background:#171717!important;color:var(--yellow)!important;margin:7px 0;padding:0 16px!important}
+.memberNav:hover{background:var(--yellow)!important;color:#111!important}
+.newsBranch{align-items:end;padding-bottom:10px}.newsBranch>div{display:grid;gap:7px}.newsBranch .kicker{color:#9a7600}.newsBranch h2{margin:0}
+.articleParagraph{font-size:16px;color:#454545;line-height:1.95;margin:0 0 22px;text-align:justify}
+.articleSignature{display:grid;gap:6px;border-left:4px solid var(--yellow);padding:16px 20px;margin:34px 0;background:#f8f8f6;color:#555}
+.articleSignature strong{color:#171717;letter-spacing:.08em}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s var(--ease)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+.card,.acteCard,.factorCard,.proService{transition:transform .35s var(--ease),box-shadow .35s ease,border-color .35s ease}
+.card:hover,.acteCard:hover,.factorCard:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(7,26,51,.10)}
+.card img,.gItem img,.proImage img{transition:transform .7s var(--ease)}
+.card:hover img,.gItem:hover img{transform:scale(1.035)}
+.constructionHero>img{animation:heroDrift 18s ease-in-out infinite alternate}
+.constructionHeroText>*{animation:heroEnter .8s both}.constructionHeroText>*:nth-child(2){animation-delay:.12s}.constructionHeroText>*:nth-child(3){animation-delay:.24s}.constructionHeroText>*:nth-child(4){animation-delay:.36s}
+@keyframes heroDrift{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes heroEnter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.menuBar{gap:2px}.menuBar>a,.navDropTrigger{padding:0 12px;font-size:11px}.navDropMenu{position:fixed;top:auto;left:10px;right:10px;min-width:0}}
+@media(max-width:650px){.menuBar{justify-content:flex-start}.memberNav{padding:0 12px!important}.navDropMenu{max-width:calc(100vw - 20px)}.constructionHeroText h1{max-width:13ch}.newsBranch{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
@@ -194,10 +225,11 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 </div></div>
 <div class="logoBar"><span class="brand" onclick="go('home')">AUPROHADA<small>PROMOUVOIR L'OHADA, NOTRE MISSION</small></span></div>
 <nav class="menuBar" id="menu">
-<a class="on" data-p="home" onclick="go('home')">ACCUEIL</a><a data-p="apropos" onclick="go('apropos')">À PROPOS</a>
-<a data-p="actus" onclick="go('actus')">ACTUALITÉS</a><a data-p="formations" onclick="go('formations')">FORMATIONS</a>
-<a data-p="actes" onclick="go('actes')">ACTES UNIFORMES</a><a data-p="sections" onclick="go('sections')">SECTIONS</a>
-<a data-p="galerie" onclick="go('galerie')">GALERIE</a><a data-p="contact" onclick="go('contact')">CONTACT</a>
+<a class="on" data-p="home" onclick="go('home')">ACCUEIL</a>
+<div class="navDrop"><button class="navDropTrigger" type="button">L'ASSOCIATION <i class="fa-solid fa-chevron-down"></i></button><div class="navDropMenu"><a data-p="apropos" onclick="go('apropos')">Présentation</a><a data-p="sections" onclick="go('sections')">Nos sections</a><a onclick="go('adhesion')">Nous rejoindre</a></div></div>
+<div class="navDrop"><button class="navDropTrigger" type="button">ACTIVITÉS <i class="fa-solid fa-chevron-down"></i></button><div class="navDropMenu"><a data-p="formations" onclick="go('formations')">Formations</a><a data-p="actus" onclick="go('actus')">Actualités et événements</a><a data-p="actes" onclick="go('actes')">Ressources OHADA</a><a data-p="galerie" onclick="go('galerie')">Galerie</a></div></div>
+<a data-p="contact" onclick="go('contact')">CONTACT</a>
+<a class="memberNav" onclick="go('connexion')"><i class="fa-regular fa-user"></i> ESPACE MEMBRE</a>
 <div class="searchBtn" onclick="toggleSearch()"><i class="fa-solid fa-magnifying-glass"></i></div>
 </nav>
 <div class="searchBar" id="searchBar"><div class="searchBarInner">
@@ -212,7 +244,7 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 <div class="constructionHeroText">
 <p class="kicker">Association Universitaire pour la Promotion de l'OHADA</p>
 <h1>Promotion <span>du droit</span> OHADA</h1>
-<p>Former, rassembler et accompagner une nouvelle génération de juristes engagés pour la promotion du droit OHADA et le développement de la culture juridique en Afrique, dans 18 campus.</p>
+<p>Faire du droit OHADA une matière vivante, comprise et pratiquée. Depuis les universités, l’AUPROHADA rassemble les étudiants, stimule la réflexion juridique et crée des passerelles concrètes entre la formation académique, l’expérience professionnelle et les réalités du monde des affaires en Afrique.</p>
 <div class="constructionBtns"><button class="btnYellow" onclick="go('adhesion')">NOUS REJOINDRE</button><button class="btnOutline" onclick="go('actus')">VOIR NOS ACTIVITÉS</button></div>
 </div>
 <div class="heroDots"><span class="on"></span><span></span><span></span><span></span></div>
@@ -221,11 +253,11 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 <div class="wrap">
 <div class="secHead"><h2>À la une</h2><a onclick="go('actus')">Tout voir →</a></div>
 <div class="grid2">
-<article class="card affiche" onclick="openLightbox('IMAGES/affiche-akwaba-09-janvier.jpg','AKWABA - 09 janvier 2027')">
-<img src="IMAGES/affiche-akwaba-09-janvier.jpg" alt="Affiche AKWABA, cérémonie d'accueil des nouveaux bacheliers, 09 janvier 2027">
+<article class="card affiche" onclick="openLightbox('IMAGES/affiche-akwaba-09-janvier.webp','AKWABA - 09 janvier 2027')">
+<img src="IMAGES/affiche-akwaba-09-janvier.webp" alt="Affiche AKWABA, cérémonie d'accueil des nouveaux bacheliers, 09 janvier 2027">
 <span class="tag">Événement</span>
 <h3>AKWABA, cérémonie d'accueil des nouveaux bacheliers</h3>
-<p>En cliquant sur l'affiche, tu l'agrandis en plein écran.</p>
+<p>Un rendez-vous consacré à l’accueil des nouveaux bacheliers et à leur découverte de la vie universitaire. L’affiche peut être ouverte en grand format pour consulter les informations de l’événement.</p>
 <p class="meta"><b>AUPROHADA SECTION UNS</b> • 09 janvier 2027</p>
 </article>
 <article class="card">
@@ -249,9 +281,10 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 <div class="proSection">
 <div class="proText">
 <p class="kicker">À propos de l'AUPROHADA</p>
-<h2>Association de <span>promotion professionnelle</span></h2>
-<p>Créée le 31 janvier 2017 à l'Université Félix Houphouët-Boigny de Cocody par Kouamé Koffi Roméo, l'AUPROHADA est une association à but non lucratif et à caractère non syndical. Elle promeut l'excellence, accroît les connaissances juridiques et facilite l'insertion professionnelle.</p>
-<p style="margin-top:12px">Par ses activités de formation, de réflexion et de sensibilisation, elle contribue au développement de la culture juridique et au rapprochement entre le monde universitaire et la pratique professionnelle.</p>
+<h2>Former les juristes de demain, <span>faire vivre le droit OHADA</span></h2>
+<p>Créée le 31 janvier 2017 à l’Université Félix Houphouët-Boigny de Cocody par Kouamé Koffi Roméo, l’AUPROHADA est une association à but non lucratif et à caractère non syndical. Elle s’est donnée pour vocation de rapprocher les étudiants du droit des affaires harmonisé, de ses institutions, de ses mécanismes et des enjeux économiques auxquels il répond.</p>
+<p style="margin-top:12px">Son action ne se limite pas à la diffusion de textes. Elle encourage une véritable appropriation du droit : lire avec méthode, comprendre la logique des règles, confronter les connaissances aux situations pratiques, argumenter avec rigueur et développer les qualités humaines et professionnelles nécessaires à l’exercice des métiers juridiques.</p>
+<p style="margin-top:12px">À travers ses sections universitaires, ses formations, ses rencontres scientifiques, ses concours et son réseau professionnel, l’association entend faire de l’université un lieu de découverte, d’émulation et de préparation à la vie professionnelle.</p>
 <div class="proStats">
 <div class="proStat"><b>2017</b><span>Année de création</span></div>
 <div class="proStat"><b>18<i>+</i></b><span>Campus et sections</span></div>
@@ -294,7 +327,7 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 <article class="card" onclick="go('contact')"><img src="IMAGES/614021621_1359214489580588_2838388953701913086_n.jpg" alt="Contact"><span class="tag">Contact</span><h3>Écris au bureau national</h3><p>Une question, un partenariat ? Écris au bureau national à Cocody, Abidjan.</p><p class="meta"><b>AUPROHADA</b> • Nous écrire →</p></article>
 </div>
 
-<div class="secHead"><h2>Dernières actualités</h2><a onclick="go('actus')">Tout voir →</a></div>
+<div class="secHead newsBranch"><div><span class="kicker">La vie de l’association</span><h2>Actualités et événements</h2></div><a onclick="go('actus')">Toutes les actualités →</a></div>
 <div class="grid3" id="homeNews"></div>
 </div>
 </section>
@@ -304,9 +337,10 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 <p>Association Universitaire pour la Promotion de l'OHADA, créée le 31 janvier 2017 à l'Université Félix Houphouët-Boigny de Cocody. Promouvoir l'OHADA, notre mission.</p></div>
 <div class="aboutCompany">
 <div><h2>À propos de <span>l'association</span></h2>
-<p>L'<b>AUPROHADA</b> est une association à but non lucratif et à caractère non syndical, fondée par <b>Kouamé Koffi Roméo</b>.</p>
-<p>Présente dans <b>18 campus</b>, elle promeut le droit des affaires, l'excellence et l'insertion professionnelle, à travers la <b>Semaine OHADA</b>, la plaidoirie et le Crack en droit OHADA.</p>
-<p>Elle encourage la maîtrise des textes, l'esprit critique, la qualité du raisonnement, l'éloquence et la mobilisation des connaissances juridiques dans des situations pratiques.</p>
+<p><b>L’AUPROHADA</b> — Association Universitaire pour la Promotion du Droit OHADA — est une association à but non lucratif et à caractère non syndical, fondée par <b>Kouamé Koffi Roméo</b> le 31 janvier 2017 à l’Université Félix Houphouët-Boigny de Cocody. Elle est née d’une ambition claire : donner aux étudiants un cadre durable pour découvrir, comprendre et promouvoir le droit des affaires issu de l’intégration juridique africaine.</p>
+<p>Implantée dans <b>18 campus</b>, l’association fait vivre cette ambition au plus près des communautés universitaires. Ses sections constituent des relais d’animation, de formation et de mobilisation. Elles favorisent la circulation des connaissances, l’organisation d’activités scientifiques et la participation des étudiants à une dynamique associative commune.</p>
+<p>La Semaine OHADA, les concours de plaidoirie, le Crack en droit OHADA, les conférences et les ateliers pratiques sont autant d’occasions de transformer l’apprentissage théorique en expérience. Les étudiants y développent leur capacité à analyser un dossier, rechercher une règle applicable, construire une argumentation, défendre une position et dialoguer avec des professionnels.</p>
+<p>Au-delà de la maîtrise des textes, l’AUPROHADA défend une conception exigeante de la formation juridique : la rigueur intellectuelle, l’éthique, l’esprit d’initiative, l’éloquence, la curiosité scientifique et le sens des responsabilités doivent accompagner l’acquisition des connaissances. C’est dans cette articulation entre savoir, pratique et engagement que l’association inscrit son action.</p>
 <button class="btn" onclick="go('adhesion')">REJOINDRE L'ASSOCIATION</button></div>
 <div class="aboutPhoto"><img src="IMAGES/651211965_1413280214174015_2753181910382661747_n.jpg" alt="Activité AUPROHADA"></div>
 </div>
@@ -316,12 +350,12 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 <div class="aboutStat"><b>10</b><span>Actes Uniformes</span></div>
 <div class="aboutStat"><b>7e</b><span>Semaine OHADA</span></div>
 </div>
-<div class="factorsBand"><h2>Nos facteurs <span>uniques</span></h2>
+<div class="factorsBand"><h2>Les piliers de <span>notre engagement</span></h2>
 <div class="factorsGrid">
-<article class="factorCard" onclick="selectFactorCard(this)"><i class="fa-solid fa-scale-balanced"></i><h3>Facteur unique 1<br>Promotion de l'OHADA</h3><p>Vulgarisation du Traité de Port-Louis, des Actes uniformes et de la jurisprudence.</p></article>
-<article class="factorCard" onclick="selectFactorCard(this)"><i class="fa-solid fa-trophy"></i><h3>Facteur unique 2<br>Excellence</h3><p>Concours national de plaidoirie et Crack en droit OHADA.</p></article>
-<article class="factorCard" onclick="selectFactorCard(this)"><i class="fa-solid fa-graduation-cap"></i><h3>Facteur unique 3<br>Formation</h3><p>Conférences, ateliers pratiques, exercices et caravanes.</p></article>
-<article class="factorCard on" onclick="selectFactorCard(this)"><i class="fa-solid fa-briefcase"></i><h3>Facteur unique 4<br>Insertion</h3><p>Un Réseau Professionnel reliant étudiants et professionnels.</p></article>
+<article class="factorCard" onclick="selectFactorCard(this)"><i class="fa-solid fa-scale-balanced"></i><h3>Promotion et vulgarisation<br>du droit OHADA</h3><p>Vulgarisation du Traité de Port-Louis, des Actes uniformes et de la jurisprudence.</p></article>
+<article class="factorCard" onclick="selectFactorCard(this)"><i class="fa-solid fa-trophy"></i><h3>Excellence académique<br>et éloquence</h3><p>Concours national de plaidoirie et Crack en droit OHADA.</p></article>
+<article class="factorCard" onclick="selectFactorCard(this)"><i class="fa-solid fa-graduation-cap"></i><h3>Formation et<br>perfectionnement</h3><p>Conférences, ateliers pratiques, exercices et caravanes.</p></article>
+<article class="factorCard on" onclick="selectFactorCard(this)"><i class="fa-solid fa-briefcase"></i><h3>Insertion et réseau<br>professionnel</h3><p>Un Réseau Professionnel reliant étudiants et professionnels.</p></article>
 </div></div>
 <div class="timeline"><h2>Nos grands rendez-vous</h2>
 <div class="tlItem"><span class="tlYear">2017</span><p><b>Création de l'AUPROHADA</b> le 31 janvier, à l'UFHB de Cocody.</p></div>
@@ -337,18 +371,18 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 <div class="aboutCta"><h2>Toutes les activités de l'équipe, en un seul endroit.</h2><p>Formations, concours, Semaine OHADA, actualités des sections et publications.</p><button onclick="go('adhesion')">REJOINDRE GRATUITEMENT</button></div>
 </section>
 
-<section id="actus" class="page"><div class="pageTitle"><h1>Actualités</h1><p id="actusIntro">Toutes les activités de l'AUPROHADA et de ses sections, à commencer par AKWABA le 09 janvier 2027.</p></div><div class="wrap"><div class="grid3" id="allNews"></div></div></section>
-<section id="formations" class="page"><div class="pageTitle"><h1>Formations</h1><p>Conférences, ateliers pratiques et rencontres professionnelles.</p></div><div class="wrap"><div class="grid3" id="allFormations"></div></div></section>
+<section id="actus" class="page"><div class="pageTitle"><h1>Actualités</h1><p id="actusIntro">Retrouvez les initiatives, les rendez-vous scientifiques, les temps forts associatifs et les activités conduites par les sections de l’AUPROHADA. Chaque publication présente son contexte, ses objectifs et les enseignements qu’elle apporte à la communauté universitaire.</p></div><div class="wrap"><div class="grid3" id="allNews"></div></div></section>
+<section id="formations" class="page"><div class="pageTitle"><h1>Formations</h1><p>Des espaces d’apprentissage, de réflexion et de mise en pratique pour approfondir les connaissances juridiques, développer les méthodes de travail et rapprocher les étudiants des réalités professionnelles.</p></div><div class="wrap"><div class="grid3" id="allFormations"></div></div></section>
 
 <section id="actes" class="page">
-<div class="pageTitle"><h1>Les Actes Uniformes</h1><p>Les textes qui harmonisent le droit des affaires dans l'espace OHADA. Clique sur télécharger pour consulter le texte officiel.</p></div>
+<div class="pageTitle"><h1>Les Actes Uniformes</h1><p>Les Actes uniformes constituent le socle du droit des affaires harmonisé. Découvrez les principaux domaines qu’ils encadrent et accédez aux ressources officielles pour approfondir leur contenu.</p></div>
 <div class="wrap"><div class="grid3" id="actesGrid" style="margin-top:30px"></div></div>
 </section>
 
-<section id="sections" class="page"><div class="pageTitle"><h1>Nos Sections</h1><p>Présente dans 18 campus, l'AUPROHADA œuvre à la promotion du droit OHADA.</p></div><div class="wrap"><div class="grid2" id="sectionList"></div></div></section>
+<section id="sections" class="page"><div class="pageTitle"><h1>Nos Sections</h1><p>Un réseau de sections universitaires mobilisées pour faire vivre la culture juridique, encourager l’engagement étudiant et déployer les activités de l’association au plus près des campus.</p></div><div class="wrap"><div class="grid2" id="sectionList"></div></div></section>
 
 <section id="galerie" class="page">
-<div class="pageTitle"><h1>Galerie</h1><p>Les images des activités de l'AUPROHADA. Clique sur une photo pour l'agrandir.</p></div>
+<div class="pageTitle"><h1>Galerie</h1><p>La galerie retrace les moments de formation, de rencontre, de compétition et de mobilisation qui font vivre l’AUPROHADA sur les campus. Sélectionnez une photographie pour la consulter en grand format.</p></div>
 <div class="wrap">
 <button class="btn" onclick="go('home')" style="margin-bottom:24px">← Retour à l'accueil</button>
 <div class="filters">
@@ -530,16 +564,17 @@ const photos=[
 "IMAGES/706317877_1476869601148409_7075361580900665148_n.jpg",
 "IMAGES/499502606_1153641000137939_1989514041856282511_n.jpg",
 "IMAGES/499545453_1154316950070344_5346061862304732221_n.jpg",
-"IMAGES/705958315_1477171934451509_2564470403790366706_n.jpg"];
+"IMAGES/705958315_1477171934451509_2564470403790366706_n.jpg",
+"IMAGES/affiche-akwaba-09-janvier.webp"];
 const data=[
-{t:"AKWABA, cérémonie d'accueil des nouveaux bacheliers",c:"Actualité",img:"IMAGES/affiche-akwaba-09-janvier.jpg",d:"Le 09 janvier 2027 à 08H00, à l'Université Nord Sud, Campus Bonoumin, Salle Hamed Bakayoko. Trois panélistes : Maître Kouamé Kévin, Félix Bazamé et Diallo Aly Mohamed. Infoline : 0102035956."},
-{t:"Formation en création de société en droit OHADA à l’UFHB",c:"Formation",img:photos[1],d:"Atelier pratique sur la création de société en droit OHADA, de l'idée au dossier complet."},
-{t:"7e édition de la Semaine OHADA à Abidjan",c:"Actualité",img:photos[2],d:"Du 12 au 16 mai 2026 : Crack OHADA, plaidoirie et cérémonie de clôture à la CCJA."},
-{t:"Concours de plaidoirie et Crack OHADA",c:"Concours",img:photos[3],d:"Analyser un dossier, bâtir un raisonnement et défendre une position devant un jury."},
-{t:"Rencontres avec les professionnels du droit",c:"Formation",img:photos[4],d:"Échanger avec des magistrats, notaires, avocats et juristes."},
-{t:"Activités des sections universitaires",c:"Section",img:photos[5],d:"Les 18 sections relaient les missions de l'association dans leurs établissements."},
-{t:"Conférences et rencontres scientifiques",c:"Formation",img:photos[6],d:"Approfondir les textes, la jurisprudence et le droit des affaires harmonisé."}];
-function card(a,i){return `<article class="card" onclick="openArticle(${i})"><img loading="lazy" src="${a.img}" alt=""><span class="tag">${a.c}</span><h3>${a.t}</h3><p>${a.d}</p><p class="meta"><b>AUPROHADA</b> • 2026</p></article>`}
+{t:"AKWABA, cérémonie d'accueil des nouveaux bacheliers",c:"Actualité",img:"IMAGES/affiche-akwaba-09-janvier.webp",d:"L’AUPROHADA, à travers sa section de l’Université Nord-Sud, place l’accueil et l’accompagnement des nouveaux étudiants au cœur de cette rencontre intitulée AKWABA. L’entrée à l’université constitue une étape importante : elle implique de nouveaux rythmes de travail, une plus grande autonomie, des exigences méthodologiques et la découverte progressive des codes de la vie académique. Cette cérémonie a pour vocation d’offrir aux nouveaux bacheliers un premier cadre d’échange, de repères et d’encouragement.\n\nLes interventions annoncées abordent plusieurs dimensions complémentaires : l’architecture du droit OHADA et sa contribution à l’intégration économique, la place de l’expérience étudiante dans la découverte du droit des affaires, ainsi que les méthodes de travail et les attitudes qui aident à construire un parcours universitaire solide. Les échanges doivent permettre aux participants de mieux comprendre les possibilités offertes par leur environnement universitaire et de poser les premières bases d’un engagement réfléchi dans leurs études.\n\nLa rencontre est annoncée à l’Université Nord-Sud, Campus Bonoumin, dans la salle Hamed Bakayoko. Les informations pratiques et les modalités d’inscription sont communiquées par les organisateurs. Pour toute précision, l’infoline indiquée est le 0102035956."},
+{t:"Formation en création de société en droit OHADA à l’UFHB",c:"Formation",img:photos[1],d:"Comprendre la création d’une société commerciale suppose de dépasser la simple mémorisation des dispositions applicables. Cette formation propose d’aborder le parcours de constitution d’une entreprise à travers les principales questions juridiques qui se posent au porteur de projet : choix de la forme sociale, identification des associés, détermination des apports, organisation de la direction et préparation des documents constitutifs.\n\nL’objectif pédagogique est de mettre les participants en situation de raisonner à partir d’un projet concret. Ils sont amenés à identifier les informations nécessaires, à distinguer les exigences propres aux différentes formes sociales et à comprendre les conséquences des choix opérés lors de la constitution. La démarche permet de relier les règles de l’Acte uniforme relatif au droit des sociétés commerciales et du groupement d’intérêt économique aux besoins pratiques des entrepreneurs et des professionnels qui les accompagnent.\n\nÀ travers ce type d’atelier, l’AUPROHADA encourage une formation juridique active, fondée sur l’analyse, la discussion et la résolution de situations pratiques."},
+{t:"7e édition de la Semaine OHADA à Abidjan",c:"Actualité",img:photos[2],d:"La Semaine OHADA constitue un temps fort de rencontre, de réflexion et de valorisation des compétences étudiantes autour du droit des affaires harmonisé. Sa septième édition, annoncée à Abidjan du 12 au 16 mai 2026, s’inscrit dans cette volonté de faire connaître les instruments juridiques de l’OHADA et de favoriser leur appropriation par les étudiants, les universitaires et les praticiens.\n\nAu programme figurent notamment des activités de réflexion et de confrontation intellectuelle, dont le Crack en droit OHADA et les exercices de plaidoirie. Ces formats invitent les participants à mobiliser leurs connaissances, à travailler sur des problématiques juridiques, à structurer une argumentation et à présenter leurs analyses avec clarté. Ils contribuent également à développer l’esprit d’équipe, la discipline de recherche et la confiance dans la prise de parole.\n\nAu-delà de la compétition, la Semaine OHADA est un espace de transmission. Elle favorise les échanges entre établissements, le dialogue avec les professionnels et la mise en lumière de l’engagement des sections universitaires dans la promotion du droit OHADA."},
+{t:"Concours de plaidoirie et Crack OHADA",c:"Concours",img:photos[3],d:"Les concours de plaidoirie et le Crack en droit OHADA occupent une place particulière dans la formation des étudiants. Ils offrent un cadre stimulant dans lequel les connaissances acquises en cours sont mises à l’épreuve de situations qui exigent méthode, précision et capacité de conviction. Le participant doit comprendre les faits, identifier les questions de droit, rechercher les règles pertinentes et construire une réponse cohérente.\n\nLa plaidoirie développe la capacité à défendre une position juridique de manière structurée, à sélectionner les arguments utiles et à répondre aux objections. Le Crack en droit OHADA, quant à lui, valorise la maîtrise des notions, la rapidité de mobilisation des connaissances et la précision des réponses. Ces exercices complémentaires favorisent une relation plus active aux textes et à la jurisprudence.\n\nL’AUPROHADA encourage ainsi une culture de l’excellence qui ne se réduit pas au résultat d’une compétition : elle repose sur la préparation, la persévérance, le respect du contradictoire et le goût du travail bien fait."},
+{t:"Rencontres avec les professionnels du droit",c:"Formation",img:photos[4],d:"La formation universitaire gagne en profondeur lorsqu’elle se nourrit de l’expérience de celles et ceux qui exercent le droit au quotidien. Les rencontres avec les magistrats, avocats, notaires, juristes d’entreprise et autres professionnels permettent aux étudiants de mieux appréhender la diversité des métiers juridiques, leurs exigences et leurs responsabilités.\n\nCes échanges donnent l’occasion de confronter les enseignements théoriques aux réalités du terrain : préparation d’un dossier, relation avec un client ou un justiciable, rédaction d’un acte, conduite d’une audience, prévention des risques ou accompagnement des activités économiques. Ils permettent également d’aborder les qualités attendues dans les professions du droit, notamment la rigueur, la confidentialité, l’indépendance d’esprit, la disponibilité et le sens de l’éthique.\n\nEn favorisant ces passerelles, l’AUPROHADA souhaite aider les étudiants à construire progressivement leur projet professionnel et à comprendre les compétences qu’ils doivent développer dès leur parcours universitaire."},
+{t:"Activités des sections universitaires",c:"Section",img:photos[5],d:"Les sections universitaires sont au cœur de la présence et de l’action de l’AUPROHADA sur les campus. Elles constituent des espaces de proximité où les étudiants peuvent se retrouver autour de l’étude du droit OHADA, proposer des initiatives, organiser des activités et participer à la vie de l’association. Leur ancrage dans les établissements permet d’adapter les actions aux réalités et aux besoins des communautés étudiantes.\n\nLes sections contribuent à relayer les programmes nationaux, à mobiliser les membres et à développer des activités locales : séances de travail, conférences, ateliers, rencontres et actions de sensibilisation. Elles favorisent aussi la circulation de l’information entre les étudiants, les responsables associatifs et les partenaires.\n\nCette organisation en réseau permet de donner une portée collective aux initiatives locales. Elle repose sur l’engagement, la coordination et la volonté de faire de chaque campus un lieu actif de promotion de la culture juridique."},
+{t:"Conférences et rencontres scientifiques",c:"Formation",img:photos[6],d:"Les conférences et rencontres scientifiques offrent un cadre d’approfondissement des grandes questions du droit des affaires et de l’intégration juridique. Elles permettent d’examiner les textes, d’interroger leur portée, de discuter les difficultés d’interprétation et de mieux comprendre les évolutions qui affectent la pratique du droit dans l’espace OHADA.\n\nEn réunissant étudiants, enseignants et professionnels, ces rencontres encouragent la confrontation des points de vue et la construction d’une culture juridique commune. Elles invitent les participants à dépasser une lecture strictement scolaire des règles pour en saisir les finalités, les effets économiques et les enjeux institutionnels.\n\nL’AUPROHADA entend ainsi promouvoir une curiosité scientifique durable, la qualité du débat et l’habitude de justifier toute analyse par un raisonnement rigoureux et des références pertinentes."}];
+function card(a,i){const excerpt=a.d.split("\n\n")[0];return `<article class="card reveal" onclick="openArticle(${i})"><img loading="lazy" src="${a.img}" alt=""><span class="tag">${a.c}</span><h3>${a.t}</h3><p>${excerpt.slice(0,245)}${excerpt.length>245?"…":""}</p><p class="meta"><b>AUPROHADA</b> • Lire l’article →</p></article>`}
 homeFormations.innerHTML=data.map((a,i)=>a.c==="Formation"?card(a,i):"").join("");
 homeNews.innerHTML=data.slice(0,3).map((a,i)=>card(a,i)).join("");
 allNews.innerHTML=data.map(card).join("");
@@ -573,14 +608,21 @@ const sections=[
 ["AUPROHADA-IUA","Institut Universitaire d'Abidjan","Abidjan","Formations, concours de plaidoirie et activités de la section."]];
 sectionList.innerHTML=sections.map(s=>`<article class="card"><span class="tag">${s[2]}</span><h3>${s[0]}</h3><p><b>${s[1]}</b></p><p>${s[3]}</p></article>`).join("");
 teamGrid.innerHTML=[["Bureau Exécutif National","Coordination nationale des activités"],["Réseau Professionnel","Étudiants, anciens membres et professionnels"],["Présidents de sections","18 campus universitaires représentés"]].map((m,i)=>`<div class="member"><img class="avatar" src="${photos[i+1]}" alt=""><h3>${m[0]}</h3><p style="color:#888;text-align:center">${m[1]}</p></div>`).join("");
-function openArticle(i){const a=data[i];rTitle.textContent=a.t;rImg.src=a.img;rMeta.innerHTML=`<b>AUPROHADA</b> • ${a.c} • 2026`;rText.innerHTML=`<p>${a.d}</p><p style="margin-top:14px">Dans le cadre de sa mission de promotion du droit OHADA, l'AUPROHADA réunit étudiants, enseignants et professionnels du droit.</p><p style="margin-top:14px">Depuis sa création le 31 janvier 2017, l'AUPROHADA multiplie formations, conférences, concours de plaidoirie et rencontres professionnelles dans ses 18 sections.</p>`;go('article')}
+function openArticle(i){const a=data[i];rTitle.textContent=a.t;rImg.src=a.img;rMeta.textContent=`AUPROHADA • ${a.c}`;rText.innerHTML=a.d.split("\n\n").map(par=>`<p class="articleParagraph">${par}</p>`).join("")+`<div class="articleSignature"><strong>AUPROHADA</strong><span>Au service de la promotion du droit OHADA et de l’excellence juridique.</span></div>`;go('article')}
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('on',a.dataset.p===id));if(id!=='article')lastPage=id;searchBar.classList.remove('open');scrollTo(0,0)}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
 function toggleSearch(){searchBar.classList.toggle('open');if(searchBar.classList.contains('open'))globalSearch.focus()}
 function toggleNotifications(){notifPanel.classList.toggle('open')}
+document.querySelectorAll('.navDropTrigger').forEach(btn=>btn.addEventListener('click',()=>{const menu=btn.nextElementSibling;const open=menu.classList.toggle('touchOpen');document.querySelectorAll('.navDropMenu').forEach(other=>{if(other!==menu)other.classList.remove('touchOpen')});}));
 function setLang(l){langFR.classList.toggle('on',l==='fr');langEN.classList.toggle('on',l==='en');toast(l==='fr'?'Page en français':'Page in English')}
 function selectFactorCard(el){document.querySelectorAll('.factorCard').forEach(f=>f.classList.remove('on'));el.classList.add('on')}
 addEventListener('scroll',()=>{const h=document.documentElement;progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+const revealObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}})},{threshold:.12});
+function observeReveals(){document.querySelectorAll('.page.active .card,.page.active .acteCard,.page.active .factorCard,.page.active .proService').forEach(el=>{el.classList.add('reveal');revealObserver.observe(el)})}
+observeReveals();
+const originalGo=go;
+go=function(id){originalGo(id);requestAnimationFrame(observeReveals)};
+
 </script>
 </body>
 </html>
