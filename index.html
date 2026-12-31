@@ -187,7 +187,7 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 .secHead h2:after{content:"";position:absolute;right:-9px;top:0;border-top:9px solid var(--yellow);border-right:9px solid transparent}
 .btn,.btnYellow,.btnOutline,.downloadBtn,.searchBtn,.bellBtn{border-radius:5px!important}
 .acteIcon,.videoBtn i{border-radius:12px 3px 12px 3px!important}
-.acteCard,.card,.factorCard,.proService,.notifPanel,.navDropMenu{border-radius:10px!important}
+.acteCard,.card,.factorCard,.proService,.notifPanel{border-radius:10px!important}
 .card img,.gItem img,.proImage img,.aboutPhoto img{border-radius:10px 10px 0 0!important}
 input,select,textarea{border-radius:6px!important}
 .langBtn{border-radius:4px!important}
@@ -195,19 +195,14 @@ input,select,textarea{border-radius:6px!important}
 .articleParagraph{position:relative}
 .articleParagraph + .articleParagraph{padding-left:18px;border-left:3px solid rgba(249,193,0,.45)}
 
-/* Refonte sobre du menu et animations de présentation */
-.menuBar{align-items:stretch;gap:6px;padding:0 4%;border-bottom:2px solid var(--yellow)}
-.menuBar>a,.navDropTrigger{min-height:54px;padding:0 17px;font-size:12px;letter-spacing:.045em;font-weight:800;color:#252525;display:flex;align-items:center;gap:9px;text-decoration:none;background:transparent;border:0;white-space:nowrap;transition:color .25s ease,background .25s ease}
-.menuBar>a:hover,.navDropTrigger:hover{color:#b68b00;background:#fbf8ec}
+/* Navigation directe : aucun menu déroulant */
+.menuBar{align-items:stretch;gap:4px;padding:0 3%;border-bottom:2px solid var(--yellow);overflow-x:auto;overflow-y:visible;scrollbar-width:thin;scrollbar-color:var(--yellow) #f3f3f3;white-space:nowrap}
+.menuBar>a{min-height:54px;padding:0 13px;font-size:11.5px;letter-spacing:.035em;font-weight:800;color:#252525;display:flex;align-items:center;text-decoration:none;background:transparent;white-space:nowrap;flex:0 0 auto;transition:color .2s ease,background .2s ease}
+.menuBar>a:hover{color:#9a7600;background:#fbf8ec}
 .menuBar>a.on{background:#171717;color:var(--yellow)}
-.navDrop{position:relative;display:flex;align-items:stretch}
-.navDropMenu{position:absolute;top:100%;left:0;min-width:230px;padding:9px;background:#fff;box-shadow:0 18px 45px rgba(7,26,51,.16);border-top:3px solid var(--yellow);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .22s ease,transform .22s ease,visibility .22s;z-index:1001}
-.navDrop:hover .navDropMenu,.navDrop:focus-within .navDropMenu,.navDropMenu.touchOpen{opacity:1;visibility:visible;transform:translateY(0)}
-.navDropMenu a{display:block;padding:12px 14px;color:#333;font-size:13px;font-weight:700;white-space:normal}
-.navDropMenu a:hover{background:#f8f5e9;color:#9a7600}
-.memberNav{background:#171717!important;color:var(--yellow)!important;margin:7px 0;padding:0 16px!important}
-.memberNav:hover{background:var(--yellow)!important;color:#111!important}
-.newsBranch{align-items:end;padding-bottom:10px}.newsBranch>div{display:grid;gap:7px}.newsBranch .kicker{color:#9a7600}.newsBranch h2{margin:0}
+.menuBar .memberNav{background:#171717!important;color:var(--yellow)!important;margin:7px 0;padding:0 13px!important;border-radius:5px!important}
+.menuBar .memberNav:hover{background:var(--yellow)!important;color:#111!important}
+.menuBar .searchBtn{flex:0 0 42px;align-self:center;min-height:38px;margin:0 4px;border:0;cursor:pointer}
 .articleParagraph{font-size:16px;color:#454545;line-height:1.95;margin:0 0 22px;text-align:justify}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s var(--ease)}
 .reveal.is-visible{opacity:1;transform:translateY(0)}
@@ -219,8 +214,8 @@ input,select,textarea{border-radius:6px!important}
 .constructionHeroText>*{animation:heroEnter .8s both}.constructionHeroText>*:nth-child(2){animation-delay:.12s}.constructionHeroText>*:nth-child(3){animation-delay:.24s}.constructionHeroText>*:nth-child(4){animation-delay:.36s}
 @keyframes heroDrift{from{transform:scale(1)}to{transform:scale(1.07)}}
 @keyframes heroEnter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:900px){.menuBar{gap:2px}.menuBar>a,.navDropTrigger{padding:0 12px;font-size:11px}.navDropMenu{position:fixed;top:auto;left:10px;right:10px;min-width:0}}
-@media(max-width:650px){.menuBar{justify-content:flex-start}.memberNav{padding:0 12px!important}.navDropMenu{max-width:calc(100vw - 20px)}.constructionHeroText h1{max-width:13ch}.newsBranch{align-items:flex-start}}
+@media(max-width:900px){.menuBar{justify-content:flex-start;gap:2px}.menuBar>a{padding:0 11px;font-size:11px}}
+@media(max-width:650px){.menuBar{justify-content:flex-start}.menuBar>a{min-height:48px;padding:0 10px;font-size:10.5px}.menuBar .memberNav{padding:0 10px!important}.constructionHeroText h1{max-width:13ch}.newsBranch{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 
 </style>
@@ -239,13 +234,17 @@ input,select,textarea{border-radius:6px!important}
 <span class="divider"></span><a onclick="go('contact')">Aide</a>
 </div></div>
 <div class="logoBar"><span class="brand" onclick="go('home')">AUPROHADA<small>PROMOUVOIR L'OHADA, NOTRE MISSION</small></span></div>
-<nav class="menuBar" id="menu">
+<nav class="menuBar" id="menu" aria-label="Navigation principale">
 <a class="on" data-p="home" onclick="go('home')">ACCUEIL</a>
-<div class="navDrop"><button class="navDropTrigger" type="button">L'ASSOCIATION <i class="fa-solid fa-chevron-down"></i></button><div class="navDropMenu"><a data-p="apropos" onclick="go('apropos')">Présentation</a><a data-p="sections" onclick="go('sections')">Nos sections</a><a onclick="go('adhesion')">Nous rejoindre</a></div></div>
-<div class="navDrop"><button class="navDropTrigger" type="button">ACTIVITÉS <i class="fa-solid fa-chevron-down"></i></button><div class="navDropMenu"><a data-p="formations" onclick="go('formations')">Formations</a><a data-p="actus" onclick="go('actus')">Actualités et événements</a><a data-p="actes" onclick="go('actes')">Ressources OHADA</a><a data-p="galerie" onclick="go('galerie')">Galerie</a></div></div>
+<a data-p="apropos" onclick="go('apropos')">L’ASSOCIATION</a>
+<a data-p="formations" onclick="go('formations')">FORMATIONS</a>
+<a data-p="actus" onclick="go('actus')">ACTUALITÉS</a>
+<a data-p="actes" onclick="go('actes')">RESSOURCES OHADA</a>
+<a data-p="sections" onclick="go('sections')">SECTIONS</a>
+<a data-p="galerie" onclick="go('galerie')">GALERIE</a>
 <a data-p="contact" onclick="go('contact')">CONTACT</a>
 <a class="memberNav" onclick="go('connexion')"><i class="fa-regular fa-user"></i> ESPACE MEMBRE</a>
-<div class="searchBtn" onclick="toggleSearch()"><i class="fa-solid fa-magnifying-glass"></i></div>
+<button class="searchBtn" type="button" onclick="toggleSearch()" aria-label="Ouvrir la recherche"><i class="fa-solid fa-magnifying-glass"></i></button>
 </nav>
 <div class="searchBar" id="searchBar"><div class="searchBarInner">
 <input id="globalSearch" type="search" placeholder="Rechercher : plaidoirie, compta, quiz, société..." onkeydown="if(event.key==='Enter')go('actus')">
@@ -268,9 +267,9 @@ input,select,textarea{border-radius:6px!important}
 <div class="wrap">
 <div class="secHead"><h2>À la une</h2><a onclick="go('actus')">Tout voir →</a></div>
 <div class="grid2">
-<article class="card affiche" onclick="openLightbox('939709387_1886204942723485_4185513213850338988_n.webp','AKWABA - 09 janvier 2027')">
-<img src="939709387_1886204942723485_4185513213850338988_n.webp" alt="Affiche AKWABA, cérémonie d'accueil des nouveaux bacheliers, 09 janvier 2027">
-<span class="tag">Événement</span>
+<article class="card affiche" onclick="openLightbox('./939709387_1886204942723485_4185513213850338988_n.webp','AKWABA - 09 janvier 2027')">
+<img src="./939709387_1886204942723485_4185513213850338988_n.webp" alt="Affiche AKWABA, cérémonie d'accueil des nouveaux bacheliers, 09 janvier 2027" loading="lazy">
+<a class="tag" href="./939709387_1886204942723485_4185513213850338988_n.webp" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Ouvrir l'affiche AKWABA dans un nouvel onglet">Ouvrir l’affiche ↗</a>
 <h3>AKWABA, cérémonie d'accueil des nouveaux bacheliers</h3>
 <p>Un rendez-vous consacré à l’accueil des nouveaux bacheliers et à leur découverte de la vie universitaire. L’affiche peut être ouverte en grand format pour consulter les informations de l’événement.</p>
 <p class="meta"><b>AUPROHADA SECTION UNS</b> • 09 janvier 2027</p>
@@ -580,9 +579,9 @@ const photos=[
 "IMAGES/499502606_1153641000137939_1989514041856282511_n.jpg",
 "IMAGES/499545453_1154316950070344_5346061862304732221_n.jpg",
 "IMAGES/705958315_1477171934451509_2564470403790366706_n.jpg",
-"939709387_1886204942723485_4185513213850338988_n.webp"];
+"./939709387_1886204942723485_4185513213850338988_n.webp"];
 const data=[
-{t:"AKWABA, cérémonie d'accueil des nouveaux bacheliers",c:"Actualité",img:"939709387_1886204942723485_4185513213850338988_n.webp",d:"L’AUPROHADA, à travers sa section de l’Université Nord-Sud, place l’accueil et l’accompagnement des nouveaux étudiants au cœur de cette rencontre intitulée AKWABA. L’entrée à l’université constitue une étape importante : elle implique de nouveaux rythmes de travail, une plus grande autonomie, des exigences méthodologiques et la découverte progressive des codes de la vie académique. Cette cérémonie a pour vocation d’offrir aux nouveaux bacheliers un premier cadre d’échange, de repères et d’encouragement.\n\nLes interventions annoncées abordent plusieurs dimensions complémentaires : l’architecture du droit OHADA et sa contribution à l’intégration économique, la place de l’expérience étudiante dans la découverte du droit des affaires, ainsi que les méthodes de travail et les attitudes qui aident à construire un parcours universitaire solide. Les échanges doivent permettre aux participants de mieux comprendre les possibilités offertes par leur environnement universitaire et de poser les premières bases d’un engagement réfléchi dans leurs études.\n\nLa rencontre est annoncée à l’Université Nord-Sud, Campus Bonoumin, dans la salle Hamed Bakayoko. Les informations pratiques et les modalités d’inscription sont communiquées par les organisateurs. Pour toute précision, l’infoline indiquée est le 0102035956."},
+{t:"AKWABA, cérémonie d'accueil des nouveaux bacheliers",c:"Actualité",img:"./939709387_1886204942723485_4185513213850338988_n.webp",d:"L’AUPROHADA, à travers sa section de l’Université Nord-Sud, place l’accueil et l’accompagnement des nouveaux étudiants au cœur de cette rencontre intitulée AKWABA. L’entrée à l’université constitue une étape importante : elle implique de nouveaux rythmes de travail, une plus grande autonomie, des exigences méthodologiques et la découverte progressive des codes de la vie académique. Cette cérémonie a pour vocation d’offrir aux nouveaux bacheliers un premier cadre d’échange, de repères et d’encouragement.\n\nLes interventions annoncées abordent plusieurs dimensions complémentaires : l’architecture du droit OHADA et sa contribution à l’intégration économique, la place de l’expérience étudiante dans la découverte du droit des affaires, ainsi que les méthodes de travail et les attitudes qui aident à construire un parcours universitaire solide. Les échanges doivent permettre aux participants de mieux comprendre les possibilités offertes par leur environnement universitaire et de poser les premières bases d’un engagement réfléchi dans leurs études.\n\nLa rencontre est annoncée à l’Université Nord-Sud, Campus Bonoumin, dans la salle Hamed Bakayoko. Les informations pratiques et les modalités d’inscription sont communiquées par les organisateurs. Pour toute précision, l’infoline indiquée est le 0102035956."},
 {t:"Formation en création de société en droit OHADA à l’UFHB",c:"Formation",img:photos[1],d:"Comprendre la création d’une société commerciale suppose de dépasser la simple mémorisation des dispositions applicables. Cette formation propose d’aborder le parcours de constitution d’une entreprise à travers les principales questions juridiques qui se posent au porteur de projet : choix de la forme sociale, identification des associés, détermination des apports, organisation de la direction et préparation des documents constitutifs.\n\nL’objectif pédagogique est de mettre les participants en situation de raisonner à partir d’un projet concret. Ils sont amenés à identifier les informations nécessaires, à distinguer les exigences propres aux différentes formes sociales et à comprendre les conséquences des choix opérés lors de la constitution. La démarche permet de relier les règles de l’Acte uniforme relatif au droit des sociétés commerciales et du groupement d’intérêt économique aux besoins pratiques des entrepreneurs et des professionnels qui les accompagnent.\n\nÀ travers ce type d’atelier, l’AUPROHADA encourage une formation juridique active, fondée sur l’analyse, la discussion et la résolution de situations pratiques."},
 {t:"7e édition de la Semaine OHADA à Abidjan",c:"Actualité",img:photos[2],d:"La Semaine OHADA constitue un temps fort de rencontre, de réflexion et de valorisation des compétences étudiantes autour du droit des affaires harmonisé. Sa septième édition, annoncée à Abidjan du 12 au 16 mai 2026, s’inscrit dans cette volonté de faire connaître les instruments juridiques de l’OHADA et de favoriser leur appropriation par les étudiants, les universitaires et les praticiens.\n\nAu programme figurent notamment des activités de réflexion et de confrontation intellectuelle, dont le Crack en droit OHADA et les exercices de plaidoirie. Ces formats invitent les participants à mobiliser leurs connaissances, à travailler sur des problématiques juridiques, à structurer une argumentation et à présenter leurs analyses avec clarté. Ils contribuent également à développer l’esprit d’équipe, la discipline de recherche et la confiance dans la prise de parole.\n\nAu-delà de la compétition, la Semaine OHADA est un espace de transmission. Elle favorise les échanges entre établissements, le dialogue avec les professionnels et la mise en lumière de l’engagement des sections universitaires dans la promotion du droit OHADA."},
 {t:"Concours de plaidoirie et Crack OHADA",c:"Concours",img:photos[3],d:"Les concours de plaidoirie et le Crack en droit OHADA occupent une place particulière dans la formation des étudiants. Ils offrent un cadre stimulant dans lequel les connaissances acquises en cours sont mises à l’épreuve de situations qui exigent méthode, précision et capacité de conviction. Le participant doit comprendre les faits, identifier les questions de droit, rechercher les règles pertinentes et construire une réponse cohérente.\n\nLa plaidoirie développe la capacité à défendre une position juridique de manière structurée, à sélectionner les arguments utiles et à répondre aux objections. Le Crack en droit OHADA, quant à lui, valorise la maîtrise des notions, la rapidité de mobilisation des connaissances et la précision des réponses. Ces exercices complémentaires favorisent une relation plus active aux textes et à la jurisprudence.\n\nL’AUPROHADA encourage ainsi une culture de l’excellence qui ne se réduit pas au résultat d’une compétition : elle repose sur la préparation, la persévérance, le respect du contradictoire et le goût du travail bien fait."},
@@ -598,7 +597,7 @@ homeGallery.innerHTML=photos.slice(0,3).map(p=>`<article class="card" onclick="g
 function renderGallery(list){galleryGrid.innerHTML=list.map(a=>`<div class="gItem" onclick="openLightbox('${a.img}','${a.t.replace(/'/g,"")}')"><img src="${a.img}" alt=""><h3><span class="tag">${a.c}</span><br>${a.t}</h3></div>`).join("")}
 renderGallery(data);
 function filterGallery(c,btn){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderGallery(c==='all'?data:data.filter(a=>a.c===c))}
-function openLightbox(src,title){lbImg.src=src;lbTitle.textContent=title;lightbox.style.display='flex'}
+function openLightbox(src,title){lbImg.onerror=function(){closeLightbox();toast('Affiche introuvable : vérifie que le fichier est à côté de index.html.');};lbImg.src=new URL(src,document.baseURI).href;lbTitle.textContent=title;lightbox.style.display='flex'}
 function closeLightbox(){lightbox.style.display='none'}
 lightbox.addEventListener('click',e=>{if(e.target.id==='lightbox')closeLightbox()});
 const actes=[
@@ -628,7 +627,6 @@ function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
 function toggleSearch(){searchBar.classList.toggle('open');if(searchBar.classList.contains('open'))globalSearch.focus()}
 function toggleNotifications(){notifPanel.classList.toggle('open')}
-document.querySelectorAll('.navDropTrigger').forEach(btn=>btn.addEventListener('click',()=>{const menu=btn.nextElementSibling;const open=menu.classList.toggle('touchOpen');document.querySelectorAll('.navDropMenu').forEach(other=>{if(other!==menu)other.classList.remove('touchOpen')});}));
 function setLang(l){langFR.classList.toggle('on',l==='fr');langEN.classList.toggle('on',l==='en');toast(l==='fr'?'Page en français':'Page in English')}
 function selectFactorCard(el){document.querySelectorAll('.factorCard').forEach(f=>f.classList.remove('on'));el.classList.add('on')}
 addEventListener('scroll',()=>{const h=document.documentElement;progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
