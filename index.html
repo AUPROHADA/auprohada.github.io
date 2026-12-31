@@ -3,51 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AUPROHADA – Association Universitaire pour la Promotion du droit OHADA</title>
-<meta name="description" content="L’AUPROHADA promeut l’étude et la pratique du droit OHADA auprès des étudiants, et favorise les échanges entre universités et professionnels du droit.">
+<title>AUPROHADA - Promouvoir l'OHADA, notre mission</title>
+<meta name="description" content="AUPROHADA, Association Universitaire pour la Promotion de l'OHADA, créée le 31 janvier 2017 à l'UFHB Cocody.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;border-radius:0!important}
 html,body{overflow-x:hidden;max-width:100%}img{max-width:100%}
-:root{--blue:#111111;--yellow:#f9c100;--orange:#ff7a00;--navy:#071a33;--ease:cubic-bezier(.32,.72,0,1)}
+:root{--yellow:#f9c100;--orange:#ff7a00;--navy:#071a33;--ease:cubic-bezier(.32,.72,0,1)}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#222;font-size:16px}
-p{text-align:justify;line-height:1.75}h1,h2,h3,h4{font-weight:800;letter-spacing:-.02em;line-height:1.2;text-align:left}
+p{text-align:left;line-height:1.75}h1,h2,h3,h4{font-weight:800;letter-spacing:-.02em;line-height:1.2;text-align:left}
 button,input,select,textarea{font-family:inherit;min-width:0}a{cursor:pointer}
 #progress{position:fixed;top:0;left:0;height:4px;background:var(--yellow);width:0;z-index:9999}
-header{position:sticky;top:0;z-index:999;box-shadow:0 6px 24px rgba(7,26,51,.10);background:#fff}
+header{background:#fff}
 .topBar{background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:10px 4%;font-size:12.5px;flex-wrap:nowrap;overflow:hidden}
 .topBar .left{display:flex;gap:26px;white-space:nowrap}.topBar .right{display:flex;align-items:center;gap:16px;white-space:nowrap;margin-left:auto}
 .topBar .group{display:flex;align-items:center;gap:10px}.topBar .divider{width:1px;height:22px;background:rgba(255,255,255,.25);flex-shrink:0}
 .topBar i{color:var(--yellow);margin-right:6px}.topBar a{color:#fff;font-weight:600;white-space:nowrap}
-.langBtn{cursor:pointer;font-weight:800;padding:3px 8px;border:1px solid rgba(255,255,255,.35)}.langBtn.on{background:var(--yellow);color:#111;border-color:var(--yellow)}
-.bellWrap{position:relative}.bellBtn{width:34px;height:34px;background:var(--yellow);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center}.bellBtn i{color:#111;margin:0}
-.notifPanel{display:none;position:absolute;right:0;top:44px;width:300px;background:#fff;color:#222;box-shadow:0 18px 45px rgba(7,26,51,.2);padding:16px;z-index:1000}.notifPanel.open{display:block}
+.bellWrap{position:relative;display:none}
+.bellBtn{width:34px;height:34px;background:var(--yellow);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative}
+.bellBtn i{color:#111;margin:0}
+.bellBadge{position:absolute;top:-6px;right:-6px;background:var(--orange);color:#fff;font-size:10px;font-weight:900;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.notifPanel{display:none;position:absolute;right:0;top:44px;width:300px;background:#fff;color:#222;box-shadow:0 18px 45px rgba(7,26,51,.2);padding:16px;z-index:1000}
+.notifPanel.open{display:block}
+.notifHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.notifHead a{color:var(--orange)!important;font-size:12px}
+.notifItem{border-top:1px solid #eee;padding:12px 0;cursor:pointer}
+.notifItem b{font-size:13.5px}.notifItem p{color:#777;font-size:12.5px}
+.topAvatar{width:34px;height:34px;border-radius:50%!important;object-fit:cover;cursor:pointer;background:#111}
+.publishTopBtn{width:34px;height:34px;background:var(--orange);color:#fff;border:none;cursor:pointer}
+.publishTopBtn i{color:#fff;margin:0}
 .logoBar{background:#fff;text-align:center;padding:16px 4% 12px}.logoBar .brand{font-weight:900;font-size:30px;color:#111;cursor:pointer}
 .logoBar .brand small{display:block;font-size:8.5px;letter-spacing:3px;color:#888;margin-top:3px}
-.menuBar{background:#fff;border-top:1px solid #eef1f5;border-bottom:3px solid var(--yellow);display:flex;justify-content:center;gap:2px;padding:0 3%;overflow-x:auto;scrollbar-width:none}
-.menuBar::-webkit-scrollbar{display:none}.menuBar a{padding:15px 16px;font-size:13px;font-weight:800;color:#222;white-space:nowrap;display:flex;align-items:center}
+.menuBar{position:sticky;top:0;z-index:999;background:#fff;border-top:1px solid #eef1f5;border-bottom:3px solid var(--yellow);box-shadow:0 6px 24px rgba(7,26,51,.10);display:flex;justify-content:center;gap:2px;padding:0 3%;overflow-x:auto;scrollbar-width:none}
+.menuBar::-webkit-scrollbar{display:none}
+.menuBar a{padding:15px 16px;font-size:13px;font-weight:800;color:#222;white-space:nowrap;display:flex;align-items:center}
 .menuBar a:hover{color:var(--orange)}.menuBar a.on{background:#111;color:#fff}
 .searchBtn{margin-left:8px;align-self:center;width:40px;height:40px;flex-shrink:0;background:var(--yellow);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .searchBar{display:none;background:var(--navy);padding:18px 4%}.searchBar.open{display:block}
 .searchBarInner{max-width:1240px;margin:auto;display:flex;gap:16px;align-items:center}.searchBar input{flex:1;padding:14px;border:none;margin:0}
-html{scroll-behavior:auto!important;overflow-anchor:none}body{overflow-anchor:none}.page{display:none;animation:fade .25s ease-out both}.page.active{display:block}.page[hidden]{display:none!important}@keyframes fade{from{opacity:0}to{opacity:1}}
+.page{display:none;animation:fade .45s var(--ease)}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
 .constructionHero{position:relative;min-height:560px;overflow:hidden;background:var(--navy)}
 .constructionHero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center right}
-.constructionHero:after{content:'';position:absolute;inset:0;background:rgba(7,26,51,.72)}
+.constructionHero:after{content:'';position:absolute;inset:0;background:rgba(7,26,51,.78)}
 .constructionHeroText{position:relative;z-index:2;max-width:1240px;margin:auto;padding:86px 4% 74px;color:#fff}
 .kicker{letter-spacing:3px;font-size:11px;font-weight:800;text-transform:uppercase;text-align:left}
 .constructionHeroText .kicker{color:var(--orange)}
 .constructionHeroText .kicker:before{content:'';display:inline-block;width:34px;height:3px;background:var(--orange);vertical-align:middle;margin-right:12px}
 .constructionHeroText h1{font-size:clamp(30px,5.2vw,54px);line-height:1.12;color:var(--orange);text-transform:uppercase;max-width:15ch;margin:16px 0}
 .constructionHeroText h1 span{color:#fff}
-.constructionHeroText p{max-width:52ch;color:#ffd9b8;font-size:15px;text-align:left}
+.constructionHeroText p{max-width:52ch;color:#fff;font-size:15px;text-align:left}
 .constructionBtns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
 .btn{background:#111;color:#fff;border:none;padding:13px 22px;font-weight:700;cursor:pointer}.btn:hover{background:var(--yellow);color:#111}
 .btnYellow{background:var(--yellow);color:#111;border:2px solid var(--yellow);padding:14px 28px;font-weight:900;font-size:13px;letter-spacing:.5px;cursor:pointer}
 .btnYellow:hover{background:var(--orange);border-color:var(--orange);color:#fff}
 .btnOutline{background:transparent;color:#fff;border:2px solid #fff;padding:14px 28px;font-weight:900;font-size:13px;letter-spacing:.5px;cursor:pointer}
 .btnOutline:hover{background:#fff;color:var(--navy)}
-.heroDots{position:absolute;z-index:2;left:4%;bottom:26px;display:flex;gap:8px}.heroDots span{width:26px;height:4px;background:rgba(255,255,255,.45)}.heroDots span.on{background:var(--orange)}
 .proSection{max-width:1240px;margin:auto;padding:58px 4% 34px;display:grid;grid-template-columns:1.15fr 1fr;gap:44px;align-items:center;background:#fff}
 .proSection .kicker{color:#999}.proSection h2{font-size:clamp(26px,4vw,38px);text-transform:uppercase;margin:12px 0 16px}.proSection h2 span{color:var(--orange)}
 .proText p{color:#777;font-size:14.5px}.proStats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0}
@@ -79,7 +89,7 @@ html{scroll-behavior:auto!important;overflow-anchor:none}body{overflow-anchor:no
 .aboutBanner{position:relative;overflow:hidden;background:var(--navy);text-align:center;color:#fff;padding:74px 6% 64px}
 .aboutBanner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
 .aboutBanner>*{position:relative;z-index:2}.aboutBanner h1{font-size:clamp(36px,7vw,56px);text-align:center}
-.aboutBanner p{text-align:center;max-width:760px;margin:16px auto 0;color:#e8f2fb}
+.aboutBanner p{text-align:center;max-width:760px;margin:16px auto 0;color:#fff}
 .aboutCompany{max-width:1100px;margin:auto;padding:54px 4% 20px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
 .aboutCompany h2{font-size:26px;color:#111;margin-bottom:18px}.aboutCompany h2 span{color:var(--orange)}
 .aboutCompany p{color:#666;font-size:14.5px;margin-bottom:16px}
@@ -119,6 +129,8 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 .authWrap{background:#f7f7f7;padding:52px 4% 60px}
 .loginBox{max-width:520px;margin:auto;background:#fff;box-shadow:0 18px 45px rgba(7,26,51,.14);border-top:5px solid var(--yellow);padding:34px}
 .loginBox.wide{max-width:720px}.loginBox p{color:#888;margin:10px 0 20px}.alt{text-align:center}.alt a{color:#111;font-weight:800}
+.photoPreview{width:110px;height:110px;border-radius:50%!important;object-fit:cover;background:#eee;display:block;margin-bottom:10px}
+.coverPreview{width:100%;height:150px;object-fit:cover;background:#eee;display:block;margin-bottom:10px}
 .profileCover{height:260px;background:var(--navy)}.profileCover img{width:100%;height:100%;object-fit:cover}
 .profileHead{max-width:1100px;margin:auto;padding:0 4%;display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap}
 .profileAvatar{width:140px;height:140px;border-radius:50%!important;object-fit:cover;margin-top:-70px;border:5px solid #fff;background:#111}
@@ -183,16 +195,29 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 <div id="progress"></div>
 <header>
 <div class="topBar">
-<div class="left"><span><i class="fa-solid fa-envelope"></i>auprohada4@gmail.com</span></div>
+<div class="left"><span><i class="fa-solid fa-envelope"></i>auprohada4@gmail.com</span><span><i class="fa-solid fa-location-dot"></i>UFHB, Cocody, Abidjan</span></div>
 <div class="right">
-<span class="langBtn on" id="langFR" onclick="setLang('fr')">FR</span><span class="langBtn" id="langEN" onclick="setLang('en')">EN</span><span class="divider"></span>
-<div class="bellWrap"><button class="bellBtn" id="bellBtn" onclick="toggleNotifications()" aria-label="Notifications"><i class="fa-solid fa-bell"></i></button>
-<div class="notifPanel" id="notifPanel"><b>Notifications</b><p style="color:#888;margin-top:10px">AKWABA, 09 janvier 2027 à l'Université Nord Sud.</p></div></div>
-<span class="divider"></span>
-<div class="group"><a onclick="go('connexion')">Connexion</a><a onclick="go('adhesion')">Inscription</a></div>
+<div class="bellWrap" id="bellWrap">
+<button class="bellBtn" onclick="toggleNotifications()" aria-label="Notifications">
+<i class="fa-solid fa-bell"></i><span class="bellBadge" id="bellBadge" hidden>0</span>
+</button>
+<div class="notifPanel" id="notifPanel">
+<div class="notifHead"><b>Notifications</b><a onclick="markAllRead()">Tout marquer lu</a></div>
+<div id="notifList"></div>
+</div>
+</div>
+<span class="divider" id="bellDivider" style="display:none"></span>
+<div class="group" id="guestGroup"><a onclick="go('connexion')">Connexion</a><a onclick="go('adhesion')">Inscription</a></div>
+<div class="group" id="memberGroup" style="display:none">
+<button class="publishTopBtn" onclick="go('publier')" aria-label="Publier"><i class="fa-solid fa-plus"></i></button>
+<img id="topAvatar" class="topAvatar" alt="Mon profil" onclick="go('profil')">
+<a onclick="logoutUser()">Déconnexion</a>
+</div>
 <span class="divider"></span><a onclick="go('contact')">Aide</a>
 </div></div>
 <div class="logoBar"><span class="brand" onclick="go('home')">AUPROHADA<small>PROMOUVOIR L'OHADA, NOTRE MISSION</small></span></div>
+</header>
+
 <nav class="menuBar" id="menu">
 <a class="on" data-p="home" onclick="go('home')">ACCUEIL</a><a data-p="apropos" onclick="go('apropos')">À PROPOS</a>
 <a data-p="actus" onclick="go('actus')">ACTUALITÉS</a><a data-p="formations" onclick="go('formations')">FORMATIONS</a>
@@ -201,9 +226,8 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 <div class="searchBtn" onclick="toggleSearch()"><i class="fa-solid fa-magnifying-glass"></i></div>
 </nav>
 <div class="searchBar" id="searchBar"><div class="searchBarInner">
-<input id="globalSearch" type="search" placeholder="Rechercher : plaidoirie, compta, quiz, société..." onkeydown="if(event.key==='Enter')go('actus')">
+<input id="globalSearch" type="search" placeholder="Rechercher : plaidoirie, société, AKWABA..." onkeydown="if(event.key==='Enter')searchSite()">
 <span style="color:#fff;font-size:24px;cursor:pointer" onclick="toggleSearch()">×</span></div></div>
-</header>
 
 <main>
 <section id="home" class="page active">
@@ -212,36 +236,35 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 <div class="constructionHeroText">
 <p class="kicker">Association Universitaire pour la Promotion de l'OHADA</p>
 <h1>Promotion <span>du droit</span> OHADA</h1>
-<p>Faire connaître le droit OHADA, en faciliter la compréhension et encourager son appropriation par les étudiants. L’association crée des espaces de formation, de réflexion et de rencontre avec les professionnels du droit.</p>
+<p>Former, rassembler et accompagner une nouvelle génération de juristes engagés pour la promotion du droit OHADA et le développement de la culture juridique en Afrique, dans 18 campus.</p>
 <div class="constructionBtns"><button class="btnYellow" onclick="go('adhesion')">NOUS REJOINDRE</button><button class="btnOutline" onclick="go('actus')">VOIR NOS ACTIVITÉS</button></div>
 </div>
-<div class="heroDots"><span class="on"></span><span></span><span></span><span></span></div>
 </div>
 
 <div class="wrap">
-<div class="secHead"><h2>À la une</h2><a onclick="go('actus')">Découvrir →</a></div>
+<div class="secHead"><h2>À la une</h2><a onclick="go('actus')">Tout voir →</a></div>
 <div class="grid2">
-<article class="card affiche" onclick="openLightbox('939709387_1886204942723485_4185513213850338988_n.webp','AKWABA - 9 janvier 2027')">
-<img src="939709387_1886204942723485_4185513213850338988_n.webp" alt="Affiche AKWABA : cérémonie d’accueil des nouveaux bacheliers, 09 janvier 2027">
+<article class="card affiche" onclick="openLightbox(AFFICHE,'AKWABA - 09 janvier 2027')">
+<img id="afficheImg" alt="Affiche AKWABA, cérémonie d'accueil des nouveaux bacheliers, 09 janvier 2027">
 <span class="tag">Événement</span>
-<h3>AKWABA : cérémonie d’accueil des nouveaux bacheliers</h3>
-<p>Sélectionnez l’affiche pour la consulter en grand format.</p>
+<h3>AKWABA, cérémonie d'accueil des nouveaux bacheliers</h3>
+<p>En cliquant sur l'affiche, tu l'agrandis en plein écran.</p>
 <p class="meta"><b>AUPROHADA SECTION UNS</b> • 09 janvier 2027</p>
 </article>
 <article class="card">
 <span class="tag">09 janvier 2027</span>
-<h3>Une rencontre pour bien commencer son parcours universitaire</h3>
-<p>La section de l’Université Nord-Sud accueille les nouveaux bacheliers et les étudiants qui découvrent les études de droit. Cette rencontre est l’occasion de présenter les exigences de la formation universitaire, de partager des expériences et d’échanger avec des intervenants issus du monde juridique.</p>
+<h3>Nouveaux bacheliers, nouveaux étudiants en Droit, cette cérémonie est pour vous</h3>
+<p>L'AUPROHADA, Section UNS, vous ouvre officiellement ses portes. Nous aurons l'honneur de recevoir des orateurs et juristes d'expression, des voix du prétoire et des praticiens du droit.</p>
 <div class="eventInfos">
-<p><i class="fa-solid fa-calendar-days"></i><b>Samedi 9 janvier 2027 à 8 h 00</b></p>
-<p><i class="fa-solid fa-location-dot"></i>Université Nord-Sud, campus de Bonoumin, salle Hamed Bakayoko</p>
+<p><i class="fa-solid fa-calendar-days"></i><b>Samedi 09 janvier 2027 à 08H00</b></p>
+<p><i class="fa-solid fa-location-dot"></i>Université Nord Sud, Campus Bonoumin, Salle Hamed Bakayoko</p>
 <p><i class="fa-solid fa-phone"></i>Infoline : 0102035956</p>
-<p><i class="fa-solid fa-users"></i>Participation sur inscription préalable</p>
+<p><i class="fa-solid fa-users"></i>Places limitées, inscription obligatoire</p>
 </div>
-<div class="paneliste"><h3>Maître Kouamé Kévin</h3><p>Docteur en droit et avocat stagiaire au barreau de Côte d’Ivoire.</p><p><b>Thème :</b> Comprendre l’architecture du droit OHADA et sa contribution à l’intégration juridique et économique.</p></div>
-<div class="paneliste"><h3>Félix Bazamé</h3><p>Professeur agrégé, docteur en droit et doyen honoraire de la Faculté de droit de l’Université Félix Houphouët-Boigny.</p><p><b>Thème :</b> Le droit OHADA comme terrain d’apprentissage et d’expérience pour l’étudiant en droit.</p></div>
-<div class="paneliste"><h3>Diallo Aly Mohamed</h3><p>Responsable du Club Universitaire des Juristes de l’Université Nord-Sud.</p><p><b>Thème :</b> Méthodes de travail et organisation des études : construire progressivement son parcours universitaire en droit.</p></div>
-<p style="margin-top:16px"><b>Comprendre les études de droit, découvrir le monde professionnel et préparer son parcours universitaire.</b></p>
+<div class="paneliste"><h3>1. Maître KOUAMÉ KÉVIN</h3><p>Docteur en Droit et Avocat stagiaire au barreau de Côte d'Ivoire.</p><p><b>Thème :</b> L'OHADA, comprendre l'architecture d'un Droit commun au service de l'intégration économique.</p></div>
+<div class="paneliste"><h3>2. FÉLIX BAZAMÉ</h3><p>Professeur Agrégé, Docteur en Droit, Doyen Honoraire de la Faculté de Droit de l'Université Félix Houphouët-Boigny.</p><p><b>Thème :</b> Les grands principes de l'OHADA, la mise en pratique du droit des affaires dans les systèmes juridiques francophones.</p></div>
+<div class="paneliste"><h3>3. DIALLO ALY MOHAMED</h3><p>Responsable du Club Universitaire des Juristes de l'Université Nord Sud.</p><p><b>Thème :</b> De l'étudiant en droit au juriste accompli, parcours, défis et opportunités d'une carrière en Droit des affaires.</p></div>
+<p style="margin-top:16px"><b>3 parcours. 3 visions. 1 seul rendez-vous.</b></p>
 </article>
 </div>
 </div>
@@ -249,104 +272,107 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 <div class="proSection">
 <div class="proText">
 <p class="kicker">À propos de l'AUPROHADA</p>
-<h2>Une association universitaire au service de la <span>promotion du droit OHADA</span></h2>
-<p>Créée le 31 janvier 2017 à l’Université Félix Houphouët-Boigny de Cocody à l’initiative de Kouamé Koffi Roméo, l’Association Universitaire pour la Promotion du Droit OHADA (AUPROHADA) est une association à but non lucratif et à caractère non syndical. Elle a pour vocation de promouvoir la connaissance et la pratique du droit OHADA auprès des étudiants et de contribuer à leur formation juridique.</p>
-<p style="margin-top:12px">Par ses conférences, séminaires, ateliers, concours et rencontres avec des professionnels, l’association encourage l’étude des Actes uniformes, l’analyse des règles communes et la compréhension de leurs applications concrètes. Elle favorise ainsi les échanges entre les milieux universitaires et professionnels.</p>
+<h2>Association de <span>promotion professionnelle</span></h2>
+<p>Créée le 31 janvier 2017 à l'Université Félix Houphouët-Boigny de Cocody par Kouamé Koffi Roméo, l'AUPROHADA est une association à but non lucratif et à caractère non syndical.</p>
+<p style="margin-top:12px">Elle promeut l'excellence, accroît les connaissances juridiques et facilite l'insertion professionnelle, par la formation, la réflexion et la sensibilisation.</p>
 <div class="proStats">
 <div class="proStat"><b>2017</b><span>Année de création</span></div>
 <div class="proStat"><b>18<i>+</i></b><span>Campus et sections</span></div>
-<div class="proStat"><b>10</b><span>Actes uniformes en vigueur</span></div>
+<div class="proStat"><b>10</b><span>Actes Uniformes</span></div>
 <div class="proStat"><b>7<i>e</i></b><span>Semaine OHADA</span></div>
 </div>
 <div class="proActions"><button class="btnYellow" onclick="go('apropos')">LIRE LA SUITE</button>
-<a class="videoBtn" href="https://www.facebook.com/AUPROHADA" target="_blank" rel="noopener"><i class="fa-solid fa-play"></i>REGARDER NOTRE VIDÉO</a></div>
+<a class="videoBtn" href="https://www.facebook.com/AUPROHADA" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i>SUIVRE NOTRE PAGE</a></div>
 </div>
 <div class="proImage"><img loading="lazy" src="IMAGES/651211965_1413280214174015_2753181910382661747_n.jpg" alt="Étudiants et juristes réunis"></div>
 </div>
 
 <div class="proServices">
-<article class="proService" onclick="go('formations')"><img src="IMAGES/706744428_1477171611118208_2033913880954312227_n.jpg" alt="Formations"><div><h3>Formation et approfondissement</h3><p>Conférences, séminaires et ateliers consacrés aux règles du droit OHADA et à leur mise en pratique.</p></div></article>
-<article class="proService" onclick="go('actus')"><img src="IMAGES/686540293_1461485166020186_4757292241862499057_n.jpg" alt="Concours"><div><h3>Concours et rencontres universitaires</h3><p>Les exercices de plaidoirie et les activités de la Semaine OHADA développent l’argumentation, la recherche et la prise de parole.</p></div></article>
-<article class="proService" onclick="go('apropos')"><img src="IMAGES/614021621_1359214489580588_2838388953701913086_n.jpg" alt="Rencontres professionnelles"><div><h3>Ouverture professionnelle</h3><p>Des échanges avec des magistrats, avocats, notaires, juristes et autres praticiens permettent de mieux connaître les métiers du droit.</p></div></article>
+<article class="proService" onclick="go('formations')"><img src="IMAGES/706744428_1477171611118208_2033913880954312227_n.jpg" alt="Formations"><div><h3>Planification des formations</h3><p>Conférences, ateliers pratiques, cas pratiques et caravanes de sensibilisation.</p></div></article>
+<article class="proService" onclick="go('actus')"><img src="IMAGES/686540293_1461485166020186_4757292241862499057_n.jpg" alt="Concours"><div><h3>Concours et Semaine OHADA</h3><p>Plaidoirie nationale et jeu Crack en droit OHADA entre toutes les universités.</p></div></article>
+<article class="proService" onclick="go('apropos')"><img src="IMAGES/614021621_1359214489580588_2838388953701913086_n.jpg" alt="Insertion"><div><h3>Conseil et insertion</h3><p>Réseau Professionnel, rencontres avec magistrats, notaires, avocats et juristes.</p></div></article>
 </div>
 
 <div class="wrap">
-<div class="secHead"><h2>À propos</h2><a onclick="go('apropos')">Découvrir →</a></div>
+<div class="secHead"><h2>À propos</h2><a onclick="go('apropos')">Tout voir →</a></div>
 <div class="grid3">
-<article class="card" onclick="go('apropos')"><img src="IMAGES/Photo de couverture.jpg" alt="À propos"><span class="tag">Association</span><h3>Depuis 2017, promouvoir l'OHADA</h3><p>Fondée à l’Université Félix Houphouët-Boigny, l’association œuvre à faire connaître le droit OHADA et les règles communes qui encadrent le droit des affaires.</p><p class="meta"><b>AUPROHADA</b> • Voir plus →</p></article>
-<article class="card" onclick="go('apropos')"><img src="IMAGES/706317877_1476869601148409_7075361580900665148_n.jpg" alt="Équipe"><span class="tag">Équipe</span><h3>Notre équipe</h3><p>L’action de l’association s’appuie sur le Bureau exécutif national, les responsables de sections et les membres de son réseau professionnel.</p><p class="meta"><b>AUPROHADA</b> • Voir plus →</p></article>
-<article class="card" onclick="go('sections')"><img src="IMAGES/499502606_1153641000137939_1989514041856282511_n.jpg" alt="Sections"><span class="tag">Sections</span><h3>Un réseau de sections universitaires</h3><p>Des sections et des membres engagés dans plusieurs établissements d’enseignement supérieur en Côte d’Ivoire.</p><p class="meta"><b>AUPROHADA</b> • Voir plus →</p></article>
+<article class="card" onclick="go('apropos')"><img src="IMAGES/Photo de couverture.jpg" alt="À propos"><span class="tag">Association</span><h3>Depuis 2017, promouvoir l'OHADA</h3><p>L'AUPROHADA est née à l'UFHB de Cocody pour vulgariser le Traité de Port-Louis et les Actes uniformes.</p><p class="meta"><b>AUPROHADA</b> • Voir plus →</p></article>
+<article class="card" onclick="go('apropos')"><img src="IMAGES/706317877_1476869601148409_7075361580900665148_n.jpg" alt="Équipe"><span class="tag">Équipe</span><h3>Notre équipe</h3><p>Le Bureau Exécutif National, le Réseau Professionnel et les présidents de sections.</p><p class="meta"><b>AUPROHADA</b> • Voir plus →</p></article>
+<article class="card" onclick="go('sections')"><img src="IMAGES/499502606_1153641000137939_1989514041856282511_n.jpg" alt="Sections"><span class="tag">Sections</span><h3>Présente dans 18 campus</h3><p>UFHB, UAO, UCAO-UUA, IUA, Atlantique, Nord-Sud et les autres universités.</p><p class="meta"><b>AUPROHADA</b> • Voir plus →</p></article>
 </div>
 
-<div class="secHead"><h2>Formations</h2><a onclick="go('formations')">Découvrir →</a></div>
+<div class="secHead"><h2>Formations</h2><a onclick="go('formations')">Tout voir →</a></div>
 <div class="grid3" id="homeFormations"></div>
 
-<div class="secHead"><h2>Actes uniformes</h2><a onclick="go('actes')">Découvrir →</a></div>
+<div class="secHead"><h2>Actes Uniformes</h2><a onclick="go('actes')">Tout voir →</a></div>
 <div class="grid3" id="homeActes"></div>
 
-<div class="secHead"><h2>Galerie</h2><a onclick="go('galerie')">Découvrir →</a></div>
+<div class="secHead"><h2>Galerie</h2><a onclick="go('galerie')">Tout voir →</a></div>
 <div class="grid3" id="homeGallery"></div>
 
-<div class="secHead"><h2>Nous rejoindre</h2><a onclick="go('adhesion')">Découvrir →</a></div>
+<div class="secHead"><h2>Nous rejoindre</h2><a onclick="go('adhesion')">Tout voir →</a></div>
 <div class="grid3">
-<article class="card" onclick="go('adhesion')"><img src="IMAGES/651211965_1413280214174015_2753181910382661747_n.jpg" alt="Adhésion"><span class="tag">Adhésion</span><h3>Rejoindre une section universitaire</h3><p>Prenez contact avec l’association pour connaître les modalités d’adhésion et les activités de votre section.</p><p class="meta"><b>AUPROHADA</b> • S'inscrire →</p></article>
-<article class="card" onclick="go('profil')"><img src="IMAGES/706317877_1476869601148409_7075361580900665148_n.jpg" alt="Espace membre"><span class="tag">Membre</span><h3>Espace membre</h3><p>Un espace destiné à gérer votre profil et vos contributions à la vie de l’association.</p><p class="meta"><b>AUPROHADA</b> • Mon profil →</p></article>
-<article class="card" onclick="go('contact')"><img src="IMAGES/614021621_1359214489580588_2838388953701913086_n.jpg" alt="Contact"><span class="tag">Contact</span><h3>Contacter le bureau national</h3><p>Pour toute question ou proposition de partenariat, contactez le bureau national à Cocody, Abidjan.</p><p class="meta"><b>AUPROHADA</b> • Nous écrire →</p></article>
+<article class="card" onclick="go('adhesion')"><img src="IMAGES/651211965_1413280214174015_2753181910382661747_n.jpg" alt="Adhésion"><span class="tag">Adhésion</span><h3>Rejoins ta section</h3><p>Inscris-toi dans la section de ton université et participe aux activités.</p><p class="meta"><b>AUPROHADA</b> • S'inscrire →</p></article>
+<article class="card" onclick="go('profil')"><img src="IMAGES/706317877_1476869601148409_7075361580900665148_n.jpg" alt="Espace membre"><span class="tag">Membre</span><h3>Ton espace membre</h3><p>Ton profil, ta page de présentation et tes publications.</p><p class="meta"><b>AUPROHADA</b> • Mon profil →</p></article>
+<article class="card" onclick="go('contact')"><img src="IMAGES/614021621_1359214489580588_2838388953701913086_n.jpg" alt="Contact"><span class="tag">Contact</span><h3>Écris au bureau national</h3><p>Une question, un partenariat ? Écris au bureau national à Cocody, Abidjan.</p><p class="meta"><b>AUPROHADA</b> • Nous écrire →</p></article>
 </div>
 
-<div class="secHead"><h2>Dernières actualités</h2><a onclick="go('actus')">Découvrir →</a></div>
+<div class="secHead"><h2>Dernières actualités</h2><a onclick="go('actus')">Tout voir →</a></div>
 <div class="grid3" id="homeNews"></div>
 </div>
 </section>
 
 <section id="apropos" class="page">
-<div class="aboutBanner"><img src="IMAGES/Photo de couverture.jpg" alt="Membres et activités de l’AUPROHADA"><h1>À propos de l’AUPROHADA</h1>
-<p>Une association universitaire engagée dans la promotion, l’étude et la pratique du droit OHADA.</p></div>
+<div class="aboutBanner"><img src="IMAGES/Photo de couverture.jpg" alt="Équipe AUPROHADA"><h1>À propos de nous</h1>
+<p>Association Universitaire pour la Promotion de l'OHADA, créée le 31 janvier 2017 à l'Université Félix Houphouët-Boigny de Cocody. Promouvoir l'OHADA, notre mission.</p></div>
 <div class="aboutCompany">
 <div><h2>À propos de <span>l'association</span></h2>
-<p>Créée le 31 janvier 2017 à l’Université Félix Houphouët-Boigny de Cocody à l’initiative de <b>Kouamé Koffi Roméo</b>, l’<b>AUPROHADA</b> est une association à but non lucratif et à caractère non syndical.</p>
-<p>Elle a pour vocation de promouvoir la connaissance du droit OHADA auprès des étudiants, de renforcer leurs compétences juridiques et de favoriser leur ouverture sur les pratiques professionnelles. Ses activités comprennent notamment des conférences, des formations, des concours et des rencontres universitaires.</p>
-<p>En mettant l’accent sur l’étude des textes, la recherche, l’argumentation et la prise de parole, l’association encourage les étudiants à mobiliser leurs connaissances dans l’analyse de situations concrètes. Elle contribue également au rapprochement entre les universités et les acteurs du monde juridique et économique.</p>
+<p>L'<b>AUPROHADA</b> est une association à but non lucratif et à caractère non syndical, fondée par <b>Kouamé Koffi Roméo</b>.</p>
+<p>Présente dans <b>18 campus</b>, elle promeut le droit des affaires, l'excellence et l'insertion professionnelle, à travers la <b>Semaine OHADA</b>, la plaidoirie et le Crack en droit OHADA.</p>
 <button class="btn" onclick="go('adhesion')">REJOINDRE L'ASSOCIATION</button></div>
 <div class="aboutPhoto"><img src="IMAGES/651211965_1413280214174015_2753181910382661747_n.jpg" alt="Activité AUPROHADA"></div>
 </div>
 <div class="aboutStats">
 <div class="aboutStat"><b>2017</b><span>Année de création</span></div>
 <div class="aboutStat"><b>18</b><span>Campus</span></div>
-<div class="aboutStat"><b>10</b><span>Actes uniformes en vigueur</span></div>
+<div class="aboutStat"><b>10</b><span>Actes Uniformes</span></div>
 <div class="aboutStat"><b>7e</b><span>Semaine OHADA</span></div>
 </div>
-<div class="factorsBand"><h2>Les axes de <span>notre engagement</span></h2>
+<div class="factorsBand"><h2>Nos facteurs <span>uniques</span></h2>
 <div class="factorsGrid">
-<article class="factorCard" onclick="selectFactorCard(this)"><i class="fa-solid fa-scale-balanced"></i><h3>Promotion du droit OHADA</h3><p>Faire connaître le Traité, les Actes uniformes et les principales ressources juridiques de l’OHADA.</p></article>
-<article class="factorCard" onclick="selectFactorCard(this)"><i class="fa-solid fa-trophy"></i><h3>Exigence et excellence</h3><p>Développer la rigueur, la qualité du raisonnement et l’expression juridique à travers des exercices académiques.</p></article>
-<article class="factorCard" onclick="selectFactorCard(this)"><i class="fa-solid fa-graduation-cap"></i><h3>Formation et partage</h3><p>Organiser des conférences, des ateliers et des rencontres pour approfondir les connaissances juridiques.</p></article>
-<article class="factorCard on" onclick="selectFactorCard(this)"><i class="fa-solid fa-briefcase"></i><h3>Ouverture professionnelle</h3><p>Favoriser les échanges entre étudiants, universitaires et praticiens du droit.</p></article>
+<article class="factorCard" onclick="selectFactorCard(this)"><i class="fa-solid fa-scale-balanced"></i><h3>Facteur unique 1<br>Promotion de l'OHADA</h3><p>Vulgarisation du Traité de Port-Louis et des Actes uniformes.</p></article>
+<article class="factorCard" onclick="selectFactorCard(this)"><i class="fa-solid fa-trophy"></i><h3>Facteur unique 2<br>Excellence</h3><p>Concours national de plaidoirie et Crack en droit OHADA.</p></article>
+<article class="factorCard" onclick="selectFactorCard(this)"><i class="fa-solid fa-graduation-cap"></i><h3>Facteur unique 3<br>Formation</h3><p>Conférences, ateliers pratiques, exercices et caravanes.</p></article>
+<article class="factorCard on" onclick="selectFactorCard(this)"><i class="fa-solid fa-briefcase"></i><h3>Facteur unique 4<br>Insertion</h3><p>Un Réseau Professionnel reliant étudiants et professionnels.</p></article>
 </div></div>
-<div class="timeline"><h2>Repères de l’association</h2>
-<div class="tlItem"><span class="tlYear">31 janvier 2017</span><p><b>Création de l’AUPROHADA</b> à l’Université Félix Houphouët-Boigny de Cocody, à l’initiative de Kouamé Koffi Roméo.</p></div>
-<div class="tlItem"><span class="tlYear">12–16 mai 2026</span><p><b>7e édition de la Semaine OHADA</b> organisée à Abidjan, selon les informations communiquées par l’association.</p></div>
-<div class="tlItem"><span class="tlYear">9 janvier 2027</span><p><b>AKWABA</b>, cérémonie d’accueil des nouveaux bacheliers organisée par la section de l’Université Nord-Sud.</p></div>
-</div><div class="team"><h2>Notre équipe</h2><p>Le Bureau exécutif national, les responsables des sections universitaires et les membres du réseau professionnel contribuent à la mise en œuvre des activités de l’association.</p><div class="teamGrid" id="teamGrid"></div></div>
+<div class="timeline"><h2>Nos grands rendez-vous</h2>
+<div class="tlItem"><span class="tlYear">2017</span><p><b>Création de l'AUPROHADA</b> le 31 janvier, à l'UFHB de Cocody.</p></div>
+<div class="tlItem"><span class="tlYear">2018</span><p>Vainqueurs du <b>concours international des droits de l'homme au Ghana</b>.</p></div>
+<div class="tlItem"><span class="tlYear">2019</span><p><b>Daniel Yapo</b> admis à la magistrature au rang de <b>major</b>.</p></div>
+<div class="tlItem"><span class="tlYear">Chaque année</span><p>La <b>Semaine OHADA</b> : plaidoirie et <b>Crack en droit OHADA</b>.</p></div>
+<div class="tlItem"><span class="tlYear">2026</span><p><b>7e édition de la Semaine OHADA</b> à Abidjan, du 12 au 16 mai.</p></div>
+<div class="tlItem"><span class="tlYear">2027</span><p><b>AKWABA</b>, le <b>09 janvier</b> à l'Université Nord Sud.</p></div>
+</div>
+<div class="team"><h2>Notre équipe</h2><p>Le Bureau Exécutif National, le Réseau Professionnel et les présidents de sections.</p><div class="teamGrid" id="teamGrid"></div></div>
 <div class="sectionsAbout"><h2>Nos sections sur les campus</h2>
 <div class="sectionChips"><span><b>UFHB</b> Cocody</span><span><b>UAO</b> Bouaké</span><span><b>UCAO-UUA</b> Abidjan</span><span><b>IUA</b> Abidjan</span><span><b>Atlantique</b> Cocody</span><span><b>UNS</b> Nord-Sud</span><span><b>UMECI</b> Cocody</span><span><b>UIPA</b> Riviera</span><span><b>+ 10 autres</b> campus</span></div></div>
-<div class="aboutCta"><h2>Toutes les activités de l'équipe, en un seul endroit.</h2><p>Formations, concours, Semaine OHADA, actualités des sections et publications.</p><button onclick="go('adhesion')">REJOINDRE L’ASSOCIATION</button></div>
+<div class="aboutCta"><h2>Toutes les activités de l'équipe, en un seul endroit.</h2><p>Formations, concours, Semaine OHADA, actualités des sections et publications.</p><button onclick="go('adhesion')">REJOINDRE GRATUITEMENT</button></div>
 </section>
 
-<section id="actus" class="page"><div class="pageTitle"><h1>Actualités</h1><p id="actusIntro">Retrouvez les informations relatives aux activités de l’association et de ses sections universitaires.</p></div><div class="wrap"><div class="grid3" id="allNews"></div></div></section>
-<section id="formations" class="page"><div class="pageTitle"><h1>Formations</h1><p>Des activités pour approfondir les connaissances en droit OHADA et comprendre leur mise en œuvre dans la pratique.</p></div><div class="wrap"><div class="grid3" id="allFormations"></div></div></section>
+<section id="actus" class="page"><div class="pageTitle"><h1>Actualités</h1><p id="actusIntro">Toutes les activités de l'AUPROHADA et de ses sections.</p></div><div class="wrap"><div class="grid3" id="allNews"></div></div></section>
+<section id="formations" class="page"><div class="pageTitle"><h1>Formations</h1><p>Conférences, ateliers pratiques et rencontres professionnelles.</p></div><div class="wrap"><div class="grid3" id="allFormations"></div></div></section>
 
 <section id="actes" class="page">
-<div class="pageTitle"><h1>Les Actes uniformes</h1><p>Les Actes uniformes établissent des règles communes dans les matières relevant du droit des affaires. Consultez les textes officiels sur le site de l’OHADA.</p></div>
+<div class="pageTitle"><h1>Les Actes Uniformes</h1><p>Les textes qui harmonisent le droit des affaires dans l'espace OHADA.</p></div>
 <div class="wrap"><div class="grid3" id="actesGrid" style="margin-top:30px"></div></div>
 </section>
 
-<section id="sections" class="page"><div class="pageTitle"><h1>Nos sections universitaires</h1><p>Les sections assurent le relais des activités de l’association au sein des établissements d’enseignement supérieur.</p></div><div class="wrap"><div class="grid2" id="sectionList"></div></div></section>
+<section id="sections" class="page"><div class="pageTitle"><h1>Nos Sections</h1><p>Présente dans 18 campus, l'AUPROHADA œuvre à la promotion du droit OHADA.</p></div><div class="wrap"><div class="grid2" id="sectionList"></div></div></section>
 
 <section id="galerie" class="page">
-<div class="pageTitle"><h1>Galerie</h1><p>Découvrez en images les rencontres, formations et autres activités organisées par l’AUPROHADA et ses sections.</p></div>
+<div class="pageTitle"><h1>Galerie</h1><p>Les images des activités de l'AUPROHADA. Clique sur une photo pour l'agrandir.</p></div>
 <div class="wrap">
-<button class="btn" onclick="go('home')" style="margin-bottom:24px">← Retour à l’accueil</button>
+<button class="btn" onclick="go('home')" style="margin-bottom:24px">← Retour à l'accueil</button>
 <div class="filters">
 <button class="on" onclick="filterGallery('all',this)">Tout</button>
 <button onclick="filterGallery('Formation',this)">Formations</button>
@@ -358,41 +384,46 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 </div></section>
 
 <section id="adhesion" class="page"><div class="authWrap">
-<form class="loginBox" onsubmit="event.preventDefault();toast('Formulaire de démonstration : aucune demande n’a été transmise.');this.reset()">
-<h2>Demande d’adhésion</h2><p>Ce formulaire présente les informations qui seront demandées lors de l’adhésion. Le service d’envoi n’est pas encore activé ; aucune donnée ne sera transmise.</p>
-<label>Nom et prénoms</label><input required placeholder="Nom et prénoms">
-<label>Adresse courriel</label><input type="email" required placeholder="Adresse courriel">
-<label>Téléphone / WhatsApp</label><input type="tel" placeholder="Téléphone / WhatsApp">
-<label>Université</label><select><option>UFHB - Cocody</option><option>UAO - Bouaké</option><option>UCAO-UUA</option><option>IUA</option><option>Université de l'Atlantique</option><option>Université Nord-Sud</option><option>Autre université</option></select>
-<label>Niveau</label><select><option>Licence 1</option><option>Licence 2</option><option>Licence 3</option><option>Master</option><option>Professionnel</option></select>
-<label>Mot de passe</label><input type="password" required minlength="8" placeholder="Mot de passe">
-<label>Motivation</label><textarea rows="3"></textarea>
-<button class="btn" type="submit">ENVOYER MA DEMANDE</button>
+<form class="loginBox" onsubmit="registerUser(event)">
+<h2>Inscription</h2><p>Rejoins l'AUPROHADA dans ton université.</p>
+<label>Nom et prénoms</label><input name="full_name" required placeholder="Nom et prénoms">
+<label>Adresse courriel</label><input name="email" type="email" required placeholder="Adresse courriel">
+<label>Téléphone / WhatsApp</label><input name="phone" type="tel" placeholder="Téléphone / WhatsApp">
+<label>Université</label><select name="university"><option>UFHB - Cocody</option><option>UAO - Bouaké</option><option>UCAO-UUA</option><option>IUA</option><option>Université de l'Atlantique</option><option>Université Nord-Sud</option><option>Autre université</option></select>
+<label>Niveau</label><select name="level"><option>Licence 1</option><option>Licence 2</option><option>Licence 3</option><option>Master</option><option>Professionnel</option></select>
+<label>Mot de passe</label><input name="password" type="password" required minlength="8" placeholder="Mot de passe">
+<label>Pourquoi rejoindre l'AUPROHADA ?</label><textarea name="motivation" rows="3"></textarea>
+<button class="btn" type="submit">S'INSCRIRE</button>
 <p class="alt">Déjà membre ? <a onclick="go('connexion')">Connexion</a></p>
 </form></div></section>
 
 <section id="connexion" class="page"><div class="authWrap">
-<form class="loginBox" onsubmit="event.preventDefault();toast('Connexion indisponible : espace membre en cours de mise en place.');">
-<h2>Espace membre</h2><p>Cette interface de connexion est une maquette. L’authentification sera disponible après la mise en place du service dédié.</p>
-<label>Adresse courriel</label><input type="email" required>
-<label>Mot de passe</label><input type="password" required>
-<button class="btn" type="submit">ACCÉDER À L’ESPACE MEMBRE</button>
+<form class="loginBox" onsubmit="loginUser(event)">
+<h2>Connexion</h2><p>Connecte-toi à ton espace membre AUPROHADA.</p>
+<label>Adresse courriel</label><input name="email" type="email" required>
+<label>Mot de passe</label><input name="password" type="password" required>
+<button class="btn" type="submit">SE CONNECTER</button>
 <p class="alt">Pas encore membre ? <a onclick="go('adhesion')">Inscription</a></p>
 </form></div></section>
 
 <section id="completer-profil" class="page"><div class="authWrap">
-<form class="loginBox" onsubmit="event.preventDefault();toast('Maquette : les informations ne sont pas enregistrées.');">
-<h2>Compléter le profil</h2><p>Renseignez les informations qui permettront de présenter votre parcours et vos centres d’intérêt.</p>
-<label>Présentation</label><textarea rows="3"></textarea>
-<label>Ville</label><input><label>WhatsApp</label><input><label>Facebook</label><input><label>LinkedIn</label><input>
-<button class="btn" type="submit">ENREGISTRER LES INFORMATIONS</button>
+<form class="loginBox" onsubmit="saveProfile(event)">
+<h2>Complète ton profil</h2><p>Ajoute ta photo et ta présentation.</p>
+<label>Photo de profil</label><img id="avatarPreview" class="photoPreview" alt="Aperçu">
+<input type="file" accept="image/*" onchange="previewPhoto(this,'avatarPreview','avatarData')">
+<label>Photo de couverture</label><img id="coverPreview" class="coverPreview" alt="Aperçu">
+<input type="file" accept="image/*" onchange="previewPhoto(this,'coverPreview','coverData')">
+<label>Présentation</label><textarea name="bio" rows="3"></textarea>
+<label>Ville</label><input name="city"><label>WhatsApp</label><input name="whatsapp">
+<label>Facebook</label><input name="facebook"><label>LinkedIn</label><input name="linkedin">
+<button class="btn" type="submit">ENREGISTRER MON PROFIL</button>
 <p class="alt"><a onclick="go('profil')">Passer pour l'instant</a></p>
 </form></div></section>
 
 <section id="profil" class="page">
-<div class="profileCover"><img src="IMAGES/Photo de couverture.jpg" alt="Couverture"></div>
-<div class="profileHead"><img class="profileAvatar" src="IMAGES/651211965_1413280214174015_2753181910382661747_n.jpg" alt="Photo">
-<div class="profileHeadText"><h1>Mon profil</h1><p style="color:#888">Membre de l’AUPROHADA</p></div>
+<div class="profileCover"><img id="profileCover" alt="Couverture"></div>
+<div class="profileHead"><img id="profileAvatar" class="profileAvatar" alt="Photo">
+<div class="profileHeadText"><h1 id="profileName">Mon profil</h1><p id="profileMeta" style="color:#888"></p></div>
 <div class="profileActions">
 <button class="btn" onclick="go('publier')">+ PUBLIER</button>
 <button class="btn" style="background:var(--yellow);color:#111" onclick="go('completer-profil')">MODIFIER</button>
@@ -400,48 +431,54 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 </div></div>
 <div class="profileBody">
 <div class="dashboard">
-<div class="dashCard"><b>0</b><span>Publications</span></div>
-<div class="dashCard"><b>1</b><span>Notifications</span></div>
+<div class="dashCard"><b id="dashArticles">0</b><span>Publications</span></div>
+<div class="dashCard" onclick="toggleNotifications()"><b id="dashNotifs">0</b><span>Notifications</span></div>
 <div class="dashCard"><b>0</b><span>J'aime reçus</span></div>
 <div class="dashCard" onclick="go('presentation')"><b>→</b><span>Ma présentation</span></div>
 </div>
 <div class="profileGrid">
-<aside class="profileCard"><h3>À propos</h3><p style="color:#777;margin-top:12px">Membre de l’AUPROHADA, engagé dans la promotion du droit OHADA.</p></aside>
+<aside class="profileCard"><h3>À propos</h3>
+<p id="profileBio" style="color:#777;margin-top:12px"></p>
+<p id="profileUniversity"></p><p id="profileLevel"></p><p id="profileCity"></p>
+<p id="profileWhatsapp"></p><p id="profileEmail"></p></aside>
 <div><div class="secHead" style="margin-top:0"><h2>Mes publications</h2><a onclick="go('publier')">+ Publier</a></div><div class="grid2" id="myArticles"></div></div>
 </div></div></section>
 
 <section id="presentation" class="page">
-<div class="profileCover"><img src="IMAGES/Photo de couverture.jpg" alt="Couverture"></div>
-<div class="profileHead"><img class="profileAvatar" src="IMAGES/651211965_1413280214174015_2753181910382661747_n.jpg" alt="Photo">
-<div class="profileHeadText"><h1>Membre de l’AUPROHADA</h1><p style="color:#888">Présentation publique</p></div>
+<div class="profileCover"><img id="publicCover" alt="Couverture"></div>
+<div class="profileHead"><img id="publicAvatar" class="profileAvatar" alt="Photo">
+<div class="profileHeadText"><h1 id="publicName"></h1><p id="publicMeta" style="color:#888"></p></div>
 <div class="profileActions">
-<button class="btn" onclick="toast('Action de suivi non activée dans cette maquette')">SUIVRE</button>
-<button class="btn" style="background:#25d366" onclick="toast('Coordonnées non renseignées')">WHATSAPP</button>
-<button class="btn" style="background:var(--yellow);color:#111" onclick="toast('Partage non activé dans cette maquette')">PARTAGER</button>
+<button class="btn" style="background:#25d366" onclick="openMyWhatsApp()">WHATSAPP</button>
+<button class="btn" style="background:var(--yellow);color:#111" onclick="shareMyPage()">PARTAGER</button>
 </div></div>
 <div class="profileBody"><div class="profileGrid">
-<aside class="profileCard"><h3>Présentation</h3><p style="color:#777;margin-top:12px">Présentation du parcours, des centres d’intérêt et de l’engagement associatif du membre.</p></aside>
+<aside class="profileCard"><h3>Présentation</h3>
+<p id="publicBio" style="color:#777;margin-top:12px"></p>
+<p id="publicUniversity"></p><p id="publicCity"></p></aside>
 <div><div class="secHead" style="margin-top:0"><h2>Articles publiés</h2></div><div class="grid2" id="publicArticles"></div></div>
 </div></div></section>
 
 <section id="publier" class="page"><div class="authWrap">
-<form class="loginBox wide" onsubmit="event.preventDefault();toast('Maquette : la publication n’a pas été transmise.');">
-<h2>Proposer une publication</h2><p>Soumettez un contenu destiné à présenter une activité, une réflexion ou une information relative à la vie de l’association. La publication en ligne nécessitera un espace membre opérationnel.</p>
-<label>Titre</label><input required>
-<label>Catégorie</label><select><option>Actualité</option><option>Formation</option><option>Concours</option><option>Section</option></select>
-<label>Texte</label><textarea rows="6" required></textarea>
-<button class="btn" type="submit">SOUMETTRE LA PUBLICATION</button>
+<form class="loginBox wide" onsubmit="publishArticle(event)">
+<h2>Publier</h2><p>Ta publication ira sur ton profil, ta présentation et les actualités.</p>
+<label>Titre</label><input name="title" required>
+<label>Catégorie</label><select name="category"><option>Actualité</option><option>Formation</option><option>Concours</option><option>Section</option></select>
+<label>Photo</label><img id="articlePreview" class="coverPreview" alt="Aperçu">
+<input type="file" accept="image/*" onchange="previewPhoto(this,'articlePreview','articleImageData')">
+<label>Texte</label><textarea name="content" rows="6" required></textarea>
+<button class="btn" type="submit">PUBLIER MAINTENANT</button>
 <p class="alt"><a onclick="go('profil')">Retour à mon profil</a></p>
 </form></div></section>
 
 <section id="contact" class="page">
-<div class="pageTitle"><h1>Contacter l’AUPROHADA</h1><p>Pour toute demande d’information, de partenariat ou de collaboration : auprohada4@gmail.com.</p></div>
+<div class="pageTitle"><h1>Contactez-nous</h1><p>auprohada4@gmail.com • UFHB, Cocody, Abidjan</p></div>
 <div class="wrap">
-<form class="loginBox" onsubmit="event.preventDefault();toast('Formulaire de démonstration : contactez-nous par courriel.');">
-<h2>Écrire au bureau national</h2><p>Le formulaire est une maquette et ne transmet pas encore de message. Pour nous joindre, écrivez à <a href="mailto:auprohada4@gmail.com">auprohada4@gmail.com</a>.</p>
-<input required placeholder="Nom"><input type="email" required placeholder="Adresse courriel">
-<input placeholder="Objet"><textarea rows="4" required placeholder="Message"></textarea>
-<button class="btn" type="submit">ENVOYER</button>
+<form class="loginBox" onsubmit="sendContact(event)">
+<h2>Envoyez un message</h2>
+<input name="nom" required placeholder="Nom"><input name="email" type="email" required placeholder="Adresse courriel">
+<input name="objet" placeholder="Objet"><textarea name="message" rows="4" required placeholder="Message"></textarea>
+<button class="btn" type="submit">ENVOYER PAR E-MAIL</button>
 </form></div></section>
 
 <section id="article" class="page">
@@ -459,13 +496,13 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 <div class="footerCard">
 <div>
 <h3>AUPROHADA</h3><p class="slogan">Promouvoir l'OHADA, notre mission</p><h4>À PROPOS</h4>
-<p>Créée en 2017 à l’Université Félix Houphouët-Boigny de Cocody, l’AUPROHADA agit pour la promotion et l’étude du droit OHADA auprès des étudiants.</p>
+<p>Association Universitaire pour la Promotion de l'OHADA, créée le 31 janvier 2017, présente dans 18 campus.</p>
 </div>
 <nav><h4>NOS ACTIVITÉS</h4>
 <a class="dash" onclick="go('formations')">Formations</a>
 <a class="dash" onclick="go('actus')">Semaine OHADA</a>
 <a class="dash" onclick="go('actus')">Concours de plaidoirie</a>
-<a class="dash" onclick="go('actes')">Actes uniformes</a>
+<a class="dash" onclick="go('actes')">Actes Uniformes</a>
 <a class="dash" onclick="go('galerie')">Galerie</a>
 </nav>
 <nav><h4>L'ASSOCIATION</h4>
@@ -477,7 +514,7 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 <div><h4>CONTACTEZ-NOUS</h4>
 <div class="contactCols">
 <div>
-
+<p class="contactLine"><i class="fa-solid fa-phone"></i><span><a href="tel:+2250102035956">01 02 03 59 56</a></span></p>
 </div>
 <div>
 <p class="contactLine"><i class="fa-solid fa-envelope"></i><span><a href="mailto:auprohada4@gmail.com">auprohada4@gmail.com</a></span></p>
@@ -486,15 +523,15 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 <div class="addressCenter">
 <i class="fa-solid fa-location-dot"></i>
 <p>Université Félix Houphouët-Boigny<br>Cocody, Abidjan, Côte d'Ivoire<br>
-<a href="https://www.google.com/maps/search/?api=1&query=Universit%C3%A9+F%C3%A9lix+Houphou%C3%ABt-Boigny+Cocody+Abidjan" target="_blank" rel="noopener">Voir l’emplacement →</a></p>
+<a href="https://www.google.com/maps/search/?api=1&query=Universit%C3%A9+F%C3%A9lix+Houphou%C3%ABt-Boigny+Cocody+Abidjan" target="_blank" rel="noopener">Ouvrir dans Maps →</a></p>
 </div>
 </div></div>
 <div><h4>SUIVEZ-NOUS</h4>
 <div class="footerSocial">
 <a href="https://www.facebook.com/AUPROHADA" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a>
 </div>
-<p style="text-align:left">Recevoir les informations sur les activités de l’association</p>
-<form class="newsForm" onsubmit="event.preventDefault();toast('Inscription à la lettre d’information non activée.');">
+<p style="text-align:left">Inscrivez-vous à notre lettre d'information</p>
+<form class="newsForm" onsubmit="event.preventDefault();toast('Abonnement confirmé !');this.reset()">
 <input type="email" required placeholder="Votre adresse courriel">
 <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
 </form>
@@ -510,34 +547,36 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 <div id="toast"></div>
 
 <script>
-history.scrollRestoration='manual';
 year.textContent=new Date().getFullYear();
 let lastPage='home';
-const photos=[
-"IMAGES/Photo de couverture.jpg",
+const AFFICHE="939709387_1886204942723485_4185513213850338988_n.webp";
+afficheImg.src=AFFICHE;
+const DEFAULT_AVATAR="IMAGES/651211965_1413280214174015_2753181910382661747_n.jpg";
+const DEFAULT_COVER="IMAGES/Photo de couverture.jpg";
+const photos=[DEFAULT_COVER,
 "IMAGES/706744428_1477171611118208_2033913880954312227_n.jpg",
 "IMAGES/651211965_1413280214174015_2753181910382661747_n.jpg",
 "IMAGES/686540293_1461485166020186_4757292241862499057_n.jpg",
 "IMAGES/614021621_1359214489580588_2838388953701913086_n.jpg",
 "IMAGES/706317877_1476869601148409_7075361580900665148_n.jpg",
-"IMAGES/499502606_1153641000137939_1989514041856282511_n.jpg",
-"IMAGES/499545453_1154316950070344_5346061862304732221_n.jpg",
-"IMAGES/705958315_1477171934451509_2564470403790366706_n.jpg"];
+"IMAGES/499502606_1153641000137939_1989514041856282511_n.jpg"];
 const data=[
-{t:"AKWABA : cérémonie d’accueil des nouveaux bacheliers",c:"Actualité",img:"939709387_1886204942723485_4185513213850338988_n.webp",date:"9 janvier 2027",d:"La section de l’Université Nord-Sud organise une rencontre d’accueil destinée aux nouveaux bacheliers et aux étudiants qui commencent un parcours en droit. Au programme : présentation des réalités de la vie universitaire, méthodes de travail et échanges avec des intervenants du monde juridique."},
-{t:"Atelier sur la création d’une société en droit OHADA",c:"Formation",img:photos[1],date:"Janvier 2026",d:"Un atelier consacré aux principales étapes de la création d’une société commerciale : choix de la forme sociale, constitution du dossier et formalités prévues par le droit OHADA."},
-{t:"7e édition de la Semaine OHADA à Abidjan",c:"Actualité",img:photos[2],date:"12–16 mai 2026",d:"La Semaine OHADA a constitué un cadre de rencontres et d’activités universitaires autour du droit des affaires harmonisé, notamment à travers des exercices de plaidoirie et le Crack en droit OHADA."},
-{t:"Concours de plaidoirie et exercices de raisonnement juridique",c:"Concours",img:photos[3],date:"Activités universitaires",d:"Les exercices de plaidoirie invitent les participants à analyser un dossier, rechercher les règles applicables, construire une argumentation et présenter leur raisonnement devant un auditoire."},
-{t:"Rencontres avec les professionnels du droit",c:"Formation",img:photos[4],date:"Rencontres professionnelles",d:"Les échanges avec les praticiens permettent aux étudiants de mieux connaître les métiers du droit, leurs exigences et les réalités des différentes carrières juridiques."},
-{t:"La vie des sections universitaires",c:"Section",img:photos[5],date:"Vie associative",d:"Les sections universitaires contribuent à la diffusion des activités de l’association et favorisent les échanges entre étudiants autour du droit OHADA."},
-{t:"Conférences et rencontres scientifiques",c:"Formation",img:photos[6],date:"Activités scientifiques",d:"Les conférences et rencontres scientifiques offrent un cadre de discussion sur les textes, la jurisprudence et les évolutions du droit des affaires dans l’espace OHADA."}
-];
-function card(a,i){return `<article class="card" onclick="openArticle(${i})"><img loading="lazy" src="${a.img}" alt=""><span class="tag">${a.c}</span><h3>${a.t}</h3><p>${a.d}</p><p class="meta"><b>AUPROHADA</b> • ${a.date||"Activité associative"}</p></article>`}
-homeFormations.innerHTML=data.map((a,i)=>a.c==="Formation"?card(a,i):"").join("");
-homeNews.innerHTML=data.slice(0,3).map((a,i)=>card(a,i)).join("");
-allNews.innerHTML=data.map(card).join("");
-allFormations.innerHTML=data.map((a,i)=>a.c==="Formation"?card(a,i):"").join("");
-homeGallery.innerHTML=photos.slice(0,3).map(p=>`<article class="card" onclick="go('galerie')"><img loading="lazy" src="${p}" alt="Activité de l’AUPROHADA"></article>`).join("");
+{t:"AKWABA, cérémonie d'accueil des nouveaux bacheliers",c:"Actualité",img:AFFICHE,d:"Le 09 janvier 2027 à 08H00, à l'Université Nord Sud, Campus Bonoumin, Salle Hamed Bakayoko. Infoline : 0102035956."},
+{t:"Formation en création de société en droit OHADA à l’UFHB",c:"Formation",img:photos[1],d:"Atelier pratique sur la création de société en droit OHADA."},
+{t:"7e édition de la Semaine OHADA à Abidjan",c:"Actualité",img:photos[2],d:"Du 12 au 16 mai 2026 : Crack OHADA, plaidoirie et clôture à la CCJA."},
+{t:"Concours de plaidoirie et Crack OHADA",c:"Concours",img:photos[3],d:"Analyser un dossier et défendre une position devant un jury."},
+{t:"Rencontres avec les professionnels du droit",c:"Formation",img:photos[4],d:"Échanger avec des magistrats, notaires, avocats et juristes."},
+{t:"Activités des sections universitaires",c:"Section",img:photos[5],d:"Les 18 sections relaient les missions de l'association."},
+{t:"Conférences et rencontres scientifiques",c:"Formation",img:photos[6],d:"Approfondir les textes et le droit des affaires harmonisé."}];
+function card(a,i){return `<article class="card" onclick="openArticle(${i})"><img loading="lazy" src="${a.img}" alt=""><span class="tag">${a.c}</span><h3>${a.t}</h3><p>${a.d}</p><p class="meta"><b>AUPROHADA</b></p></article>`}
+function renderNews(list){
+homeFormations.innerHTML=list.map((a,i)=>a.c==="Formation"?card(a,data.indexOf(a)):"").join("");
+homeNews.innerHTML=list.slice(0,3).map(a=>card(a,data.indexOf(a))).join("");
+allNews.innerHTML=list.map(a=>card(a,data.indexOf(a))).join("");
+allFormations.innerHTML=list.map(a=>a.c==="Formation"?card(a,data.indexOf(a)):"").join("");
+}
+renderNews(data);
+homeGallery.innerHTML=[AFFICHE,photos[0],photos[2]].map(p=>`<article class="card" onclick="go('galerie')"><img loading="lazy" src="${p}" alt="Activité de l’AUPROHADA"></article>`).join("");
 function renderGallery(list){galleryGrid.innerHTML=list.map(a=>`<div class="gItem" onclick="openLightbox('${a.img}','${a.t.replace(/'/g,"")}')"><img src="${a.img}" alt=""><h3><span class="tag">${a.c}</span><br>${a.t}</h3></div>`).join("")}
 renderGallery(data);
 function filterGallery(c,btn){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderGallery(c==='all'?data:data.filter(a=>a.c===c))}
@@ -545,55 +584,161 @@ function openLightbox(src,title){lbImg.src=src;lbTitle.textContent=title;lightbo
 function closeLightbox(){lightbox.style.display='none'}
 lightbox.addEventListener('click',e=>{if(e.target.id==='lightbox')closeLightbox()});
 const actes=[
-["fa-store","Droit commercial général","Règles relatives au statut du commerçant, au registre du commerce, au fonds de commerce et aux intermédiaires de commerce."],
-["fa-building","Droit des sociétés commerciales et du GIE","Règles de constitution, de fonctionnement et de dissolution des sociétés commerciales et des groupements d’intérêt économique."],
-["fa-shield-halved","Droit des sûretés","Règles relatives aux garanties personnelles et réelles destinées à sécuriser les obligations et le crédit."],
-["fa-gavel","Procédures simplifiées de recouvrement et voies d’exécution","Procédures de recouvrement des créances et mesures d’exécution permettant au créancier de faire valoir ses droits."],
-["fa-scale-balanced","Droit de l’arbitrage","Cadre juridique du règlement arbitral des différends relevant du champ du Traité OHADA."],
-["fa-calculator","Droit comptable et information financière","Règles communes relatives à la tenue des comptes et à la présentation de l’information financière."],
-["fa-people-group","Droit des sociétés coopératives","Règles de constitution, d’organisation et de fonctionnement des sociétés coopératives."],
-["fa-truck-fast","Contrats de transport de marchandises par route","Règles applicables au contrat de transport routier de marchandises dans l’espace OHADA."],
-["fa-handshake","Médiation","Cadre juridique du processus de médiation destiné à faciliter le règlement amiable des différends."],
-["fa-chart-line","Procédures collectives d’apurement du passif","Règles de prévention et de traitement des difficultés des entreprises, notamment le règlement préventif, le redressement judiciaire et la liquidation des biens."]];
-function acteCard(a){return `<article class="acteCard"><div class="acteIcon"><i class="fa-solid ${a[0]}"></i></div><span class="tag">Acte uniforme</span><h3>${a[1]}</h3><p>${a[2]}</p><a class="downloadBtn" href="https://www.ohada.org/actes-uniformes/" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i>CONSULTER LE TEXTE OFFICIEL</a></article>`}
+["fa-building","Sociétés commerciales et GIE","Création, fonctionnement et dissolution des sociétés."],
+["fa-store","Droit commercial général","Commerçants, fonds de commerce, bail commercial."],
+["fa-shield-halved","Sûretés","Caution, hypothèque, gage et garanties du crédit."],
+["fa-gavel","Procédures simplifiées et voies d'exécution","Recouvrement des créances et voies d'exécution."],
+["fa-scale-balanced","Arbitrage","Régler les litiges d'affaires hors tribunaux."],
+["fa-calculator","Comptabilité SYSCOHADA","Tenue des comptes des entreprises."],
+["fa-people-group","Sociétés coopératives","Organisation des sociétés coopératives."],
+["fa-truck-fast","Transport de marchandises par route","Contrat de transport par route."],
+["fa-file-contract","Médiation","Règlement amiable des différends."],
+["fa-landmark","Procédures collectives","Apurement du passif des entreprises en difficulté."]];
+function acteCard(a){return `<article class="acteCard"><div class="acteIcon"><i class="fa-solid ${a[0]}"></i></div><span class="tag">Acte Uniforme</span><h3>${a[1]}</h3><p>${a[2]}</p><a class="downloadBtn" href="https://www.ohada.com/textes-ohada/actes-uniformes.html" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i>TÉLÉCHARGER LE TEXTE</a></article>`}
 actesGrid.innerHTML=actes.map(acteCard).join("");
 homeActes.innerHTML=actes.slice(0,3).map(acteCard).join("");
 const sections=[
-["AUPROHADA-UFHB","Université Félix Houphouët-Boigny","Cocody · Abidjan","Activités universitaires autour de l’étude et de la promotion du droit OHADA."],
-["AUPROHADA-UAO","Université Alassane Ouattara","Bouaké","Rencontres et activités de sensibilisation au droit des affaires OHADA."],
-["AUPROHADA-UCLM","Université Charles Louis de Montesquieu","Abidjan","Participation à la vie universitaire et aux activités de promotion du droit OHADA."],
-["AUPROHADA-UIPA","Université Internationale Privée d’Abidjan","Abidjan","Activités de la section consacrées à la formation et à la culture juridique."],
-["AUPROHADA-UNS","Université Nord-Sud","Bonoumin · Abidjan","Activités d’accueil, de formation et de sensibilisation à destination des étudiants."],
-["AUPROHADA-IUA","Institut Universitaire d’Abidjan","Abidjan","Participation aux activités universitaires et aux rencontres autour du droit OHADA."]];
+["AUPROHADA-UFHB","Université Félix Houphouët-Boigny","Cocody · Abidjan","Formation en création de société en droit OHADA."],
+["AUPROHADA-UAO","Université Alassane Ouattara","Bouaké","Formation sur l'utilisation du site OHADA.com."],
+["AUPROHADA-UCLM","Université Charles Louis de Montesquieu","Abidjan","Appel à candidatures pour la Semaine OHADA."],
+["AUPROHADA-UIPA","Université Internationale Privée d’Abidjan","Abidjan","Lancement des activités de la section."],
+["AUPROHADA-UNS","Université Nord Sud","Bonoumin · Abidjan","AKWABA, le 09 janvier 2027 à 08H00."],
+["AUPROHADA-IUA","Institut Universitaire d'Abidjan","Abidjan","Formations et concours de plaidoirie."]];
 sectionList.innerHTML=sections.map(s=>`<article class="card"><span class="tag">${s[2]}</span><h3>${s[0]}</h3><p><b>${s[1]}</b></p><p>${s[3]}</p></article>`).join("");
-teamGrid.innerHTML=[["Bureau Exécutif National","Coordination nationale des activités"],["Réseau Professionnel","Étudiants, anciens membres et professionnels"],["Présidents de sections","Animation et coordination des sections universitaires"]].map((m,i)=>`<div class="member"><img class="avatar" src="${photos[i+1]}" alt=""><h3>${m[0]}</h3><p style="color:#888;text-align:center">${m[1]}</p></div>`).join("");
-function openArticle(i){const a=data[i];rTitle.textContent=a.t;rImg.src=a.img;rMeta.textContent=`AUPROHADA • ${a.c} • ${a.date||"Activité associative"}`;rText.textContent=a.d;go('article')}
-const allowedPages=new Set(['home','apropos','actus','formations','actes','sections','galerie','adhesion','connexion','completer-profil','profil','presentation','publier','contact','article']);
-function go(id){
- if(!allowedPages.has(id))return;
- const destination=document.getElementById(id);
- if(!destination||!destination.classList.contains('page'))return;
- document.querySelectorAll('main > .page').forEach(page=>{
-  const active=page===destination;
-  page.classList.toggle('active',active);
-  page.hidden=!active;
-  page.setAttribute('aria-hidden',String(!active));
- });
- document.querySelectorAll('#menu a[data-p]').forEach(link=>link.classList.toggle('on',link.dataset.p===id));
- if(id!=='article')lastPage=id;
- const search=document.getElementById('searchBar');
- if(search)search.classList.remove('open');
- document.documentElement.style.scrollBehavior='auto';
- window.scrollTo(0,0);
- requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'auto'}));
+teamGrid.innerHTML=[["Bureau Exécutif National","Coordination nationale"],["Réseau Professionnel","Étudiants et professionnels"],["Présidents de sections","18 campus représentés"]].map((m,i)=>`<div class="member"><img class="avatar" src="${photos[i+1]}" alt=""><h3>${m[0]}</h3><p style="color:#888;text-align:center">${m[1]}</p></div>`).join("");
+
+let myProfile=null,myPosts=[],notifications=[];
+try{myProfile=JSON.parse(localStorage.getItem('auprohada_profile')||'null')}catch(e){}
+try{myPosts=JSON.parse(localStorage.getItem('auprohada_my_posts')||'[]')}catch(e){}
+try{notifications=JSON.parse(localStorage.getItem('auprohada_notifs')||'[]')}catch(e){}
+let avatarData='',coverData='',articleImageData='';
+const MEMBER_PAGES=['profil','presentation','publier','completer-profil'];
+
+function saveAll(){
+localStorage.setItem('auprohada_profile',JSON.stringify(myProfile));
+localStorage.setItem('auprohada_my_posts',JSON.stringify(myPosts));
+localStorage.setItem('auprohada_notifs',JSON.stringify(notifications));
 }
-document.querySelectorAll('main > .page').forEach(page=>{const active=page.id==='home';page.hidden=!active;page.setAttribute('aria-hidden',String(!active));});
+function notify(title,text,page){
+notifications.unshift({id:Date.now(),title:title,text:text,page:page||'actus',read:false});
+notifications=notifications.slice(0,30);saveAll();renderNotifs();
+}
+function renderNotifs(){
+const unread=notifications.filter(n=>!n.read).length;
+bellBadge.hidden=unread===0;bellBadge.textContent=unread>9?'9+':unread;
+notifList.innerHTML=notifications.length?notifications.map(n=>`<div class="notifItem" onclick="openNotif(${n.id})"><b>${n.title}</b><p>${n.text}</p></div>`).join(''):'<p style="color:#888">Aucune notification.</p>';
+dashNotifs.textContent=unread;
+}
+function toggleNotifications(){if(!myProfile){toast('Connecte-toi pour voir tes notifications');go('connexion');return}notifPanel.classList.toggle('open')}
+function openNotif(id){const n=notifications.find(x=>x.id===id);if(!n)return;n.read=true;saveAll();renderNotifs();notifPanel.classList.remove('open');go(n.page)}
+function markAllRead(){notifications.forEach(n=>n.read=true);saveAll();renderNotifs()}
+document.addEventListener('click',e=>{if(!e.target.closest('.bellWrap'))notifPanel.classList.remove('open')});
+
+function refreshAuth(){
+const member=!!myProfile;
+guestGroup.style.display=member?'none':'flex';
+memberGroup.style.display=member?'flex':'none';
+bellWrap.style.display=member?'block':'none';
+bellDivider.style.display=member?'block':'none';
+if(member){
+topAvatar.src=myProfile.avatar||DEFAULT_AVATAR;
+profileAvatar.src=myProfile.avatar||DEFAULT_AVATAR;
+profileCover.src=myProfile.cover||DEFAULT_COVER;
+profileName.textContent=myProfile.full_name;
+profileMeta.textContent=(myProfile.university||'')+' • '+(myProfile.level||'');
+profileBio.textContent=myProfile.bio||'Membre de l’AUPROHADA.';
+profileUniversity.textContent=myProfile.university||'';
+profileLevel.textContent=myProfile.level||'';
+profileCity.textContent=myProfile.city||'';
+profileWhatsapp.textContent=myProfile.whatsapp||'';
+profileEmail.textContent=myProfile.email||'';
+publicAvatar.src=myProfile.avatar||DEFAULT_AVATAR;
+publicCover.src=myProfile.cover||DEFAULT_COVER;
+publicName.textContent=myProfile.full_name;
+publicMeta.textContent=(myProfile.university||'')+' • '+(myProfile.level||'');
+publicBio.textContent=myProfile.bio||'';
+publicUniversity.textContent=myProfile.university||'';
+publicCity.textContent=myProfile.city||'';
+}
+dashArticles.textContent=myPosts.length;
+const postsHtml=myPosts.length?myPosts.map((p,i)=>`<article class="card" onclick="openMyPost(${i})"><img src="${p.img||DEFAULT_COVER}" alt=""><span class="tag">${p.category}</span><h3>${p.title}</h3><p>${p.content}</p></article>`).join(''):'<p style="color:#888">Aucune publication pour le moment.</p>';
+myArticles.innerHTML=postsHtml;publicArticles.innerHTML=postsHtml;
+renderNotifs();
+}
+function registerUser(e){
+e.preventDefault();const f=new FormData(e.target);
+myProfile={full_name:f.get('full_name'),email:f.get('email'),phone:f.get('phone'),university:f.get('university'),level:f.get('level'),password:f.get('password'),motivation:f.get('motivation'),bio:'',city:'',whatsapp:f.get('phone')||'',avatar:'',cover:''};
+saveAll();refreshAuth();
+notify('Bienvenue à l’AUPROHADA','AKWABA, 09 janvier 2027 à l’Université Nord Sud.','actus');
+toast('Inscription réussie, bienvenue !');go('completer-profil');
+}
+function loginUser(e){
+e.preventDefault();const f=new FormData(e.target);
+if(!myProfile){toast('Aucun compte sur cet appareil, inscris-toi d’abord');go('adhesion');return}
+if(f.get('email')!==myProfile.email||f.get('password')!==myProfile.password){toast('Adresse courriel ou mot de passe incorrect');return}
+refreshAuth();toast('Bienvenue '+myProfile.full_name);go('profil');
+}
+function logoutUser(){myProfile=null;saveAll();refreshAuth();toast('Tu es déconnecté');go('home')}
+function previewPhoto(input,imgId,varName){
+const file=input.files[0];if(!file)return;const r=new FileReader();
+r.onload=e=>{document.getElementById(imgId).src=e.target.result;
+if(varName==='avatarData')avatarData=e.target.result;
+if(varName==='coverData')coverData=e.target.result;
+if(varName==='articleImageData')articleImageData=e.target.result;};
+r.readAsDataURL(file);
+}
+function saveProfile(e){
+e.preventDefault();const f=new FormData(e.target);
+Object.assign(myProfile,{bio:f.get('bio'),city:f.get('city'),whatsapp:f.get('whatsapp'),facebook:f.get('facebook'),linkedin:f.get('linkedin')});
+if(avatarData)myProfile.avatar=avatarData;
+if(coverData)myProfile.cover=coverData;
+saveAll();refreshAuth();toast('Profil enregistré !');go('profil');
+}
+function publishArticle(e){
+e.preventDefault();const f=new FormData(e.target);
+myPosts.unshift({title:f.get('title'),category:f.get('category'),content:f.get('content'),img:articleImageData||DEFAULT_COVER});
+saveAll();refreshAuth();
+notify('Publication en ligne',f.get('title'),'profil');
+toast('Publication envoyée !');go('profil');
+}
+function openMyPost(i){const p=myPosts[i];rTitle.textContent=p.title;rImg.src=p.img;rMeta.innerHTML=`<b>${myProfile.full_name}</b> • ${p.category}`;rText.innerHTML=`<p>${p.content}</p>`;go('article')}
+function openMyWhatsApp(){
+const num=(myProfile.whatsapp||'').replace(/[^0-9]/g,'');
+if(!num){toast('Ajoute ton WhatsApp dans ton profil');go('completer-profil');return}
+window.open('https://wa.me/'+num,'_blank');
+}
+function shareMyPage(){
+if(navigator.share){navigator.share({title:'AUPROHADA',text:myProfile.full_name+' - Membre AUPROHADA',url:location.href})}
+else if(navigator.clipboard){navigator.clipboard.writeText(location.href);toast('Lien copié !')}
+}
+function sendContact(e){
+e.preventDefault();const f=new FormData(e.target);
+const sujet=encodeURIComponent(f.get('objet')||'Message AUPROHADA');
+const corps=encodeURIComponent(f.get('message')+'\n\n'+f.get('nom')+' - '+f.get('email'));
+location.href='mailto:auprohada4@gmail.com?subject='+sujet+'&body='+corps;
+}
+function searchSite(){
+const q=globalSearch.value.trim().toLowerCase();if(!q)return;
+const found=data.filter(a=>(a.t+' '+a.c+' '+a.d).toLowerCase().includes(q));
+if(!found.length){toast('Aucun résultat pour : '+q);return}
+actusIntro.textContent=found.length+' résultat(s) pour : '+q;
+allNews.innerHTML=found.map(a=>card(a,data.indexOf(a))).join("");
+go('actus');
+}
+function openArticle(i){const a=data[i];rTitle.textContent=a.t;rImg.src=a.img;rMeta.innerHTML=`<b>AUPROHADA</b> • ${a.c}`;rText.innerHTML=`<p>${a.d}</p><p style="margin-top:14px">Depuis sa création le 31 janvier 2017, l'AUPROHADA multiplie formations, conférences, concours de plaidoirie et rencontres professionnelles dans ses 18 sections.</p>`;go('article')}
+function go(id){
+if(MEMBER_PAGES.includes(id)&&!myProfile){toast('Inscris-toi ou connecte-toi pour accéder à ton espace membre');id='connexion';}
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('on',a.dataset.p===id));
+if(id!=='article')lastPage=id;
+searchBar.classList.remove('open');scrollTo(0,0);
+}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
 function toggleSearch(){searchBar.classList.toggle('open');if(searchBar.classList.contains('open'))globalSearch.focus()}
-function toggleNotifications(){notifPanel.classList.toggle('open')}
-function setLang(l){langFR.classList.toggle('on',l==='fr');langEN.classList.toggle('on',l==='en');toast(l==='fr'?'Page en français':'Page in English')}
 function selectFactorCard(el){document.querySelectorAll('.factorCard').forEach(f=>f.classList.remove('on'));el.classList.add('on')}
 addEventListener('scroll',()=>{const h=document.documentElement;progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+refreshAuth();
 </script>
 </body>
 </html>
