@@ -12,6 +12,21 @@ const photos=[DEFAULT_COVER,
 "IMAGES/614021621_1359214489580588_2838388953701913086_n.jpg",
 "IMAGES/706317877_1476869601148409_7075361580900665148_n.jpg",
 "IMAGES/499502606_1153641000137939_1989514041856282511_n.jpg"];
+const GALLERY_PHOTOS=[
+DEFAULT_COVER,
+"IMAGES/499502606_1153641000137939_1989514041856282511_n.jpg",
+"IMAGES/499545453_1154316950070344_5346061862304732221_n.jpg",
+"IMAGES/614021621_1359214489580588_2838388953701913086_n.jpg",
+"IMAGES/651211965_1413280214174015_2753181910382661747_n.jpg",
+"IMAGES/686540293_1461485166020186_4757292241862499357_n.jpg",
+"IMAGES/705958315_1477171934451509_2564470403790366706_n.jpg",
+"IMAGES/706317877_1476869601148409_7075361580900665148_n.jpg",
+"IMAGES/706744428_1477171611118208_2033913880954312227_n.jpg",
+"IMAGES/706753133_1477171777784858_3419802091682389537_n.jpg",
+"IMAGES/706753180_1477171714451531_294201025880612626_n.jpg",
+"IMAGES/706781628_1476871791148190_705226284117894132_n.jpg",
+"IMAGES/708050046_1477171887784847_6663328911012317182_n.jpg",
+"939709387_1886204942723485_4185513213850338988_n.jpg"];
 const data=[
 {t:"AKWABA, cérémonie d'accueil des nouveaux bacheliers",te:"AKWABA, welcome ceremony for new graduates",c:"Actualité",img:AFFICHE,slug:"akwaba-auprohada-uns-2027",
 d:"Le 09 janvier 2027 à 08H00, à l'Université Nord Sud, Campus Bonoumin, Salle Hamed Bakayoko. Trois panélistes, trois parcours, trois visions du droit OHADA, pour accueillir les nouveaux étudiants en Droit et leur ouvrir les portes de l'AUPROHADA. Infoline : 0102035956.",
@@ -50,15 +65,50 @@ allNews.innerHTML=data.map(card).join("");
 const archived=(window.AUPROHADA_PUBLICATIONS||[]).filter(item=>item.status==='published'&&!data.some(article=>article.slug===item.slug));
 archived.forEach(item=>allNews.appendChild(createArchiveResult(item)));
 allFormations.innerHTML=data.map((a,i)=>a.c==="Formation"?card(a,i):"").join("");
-renderGallery(data);
+renderGallery(GALLERY_PHOTOS.map(src=>({img:src,t:"Photo AUPROHADA",te:"AUPROHADA photo",c:"Section"})));
 renderActes();renderSections();
 }
-homeGallery.innerHTML=[AFFICHE,photos[0],photos[2]].map(p=>`<article class="card" onclick="go('galerie')"><img loading="lazy" src="${p}" alt="Activité de l’AUPROHADA"></article>`).join("");
-function renderGallery(list){galleryGrid.innerHTML=list.map(a=>`<div class="gItem" onclick="openLightbox('${a.img}','${(currentLang==='en'?a.te:a.t).replace(/'/g,"")}')"><img src="${a.img}" alt=""><h3><span class="tag">${categoryName(a.c)}</span><br>${currentLang==='en'?a.te:a.t}</h3></div>`).join("")}
-function filterGallery(c,btn){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderGallery(c==='all'?data:data.filter(a=>a.c===c))}
-function openLightbox(src,title){lbImg.src=src;lbTitle.textContent=title;lightbox.style.display='flex'}
+homeGallery.innerHTML=GALLERY_PHOTOS.slice(0,3).map(p=>`<article class="card" onclick="go('galerie')"><img loading="lazy" src="${p}" alt="Activité de l’AUPROHADA"></article>`).join("");
+let galleryItems=[];
+let lightboxIndex=0;
+function galleryItemList(list){
+return list.map(a=>typeof a==='string'?{img:a,t:"Photo AUPROHADA",te:"AUPROHADA photo",c:"Section"}:a).filter(a=>a.img!==AFFICHE);
+}
+function renderGallery(list){
+galleryItems=galleryItemList(list);
+galleryGrid.innerHTML=galleryItems.map((a,i)=>`<div class="gItem" onclick="openLightbox('${a.img}','${(currentLang==='en'?a.te:a.t).replace(/'/g,"")}',${i})"><img src="${a.img}" alt="${(currentLang==='en'?a.te:a.t).replace(/"/g,'&quot;')}"><h3>${typeof list[i]==='string'?'':`<span class="tag">${categoryName(a.c)}</span><br>`}${currentLang==='en'?a.te:a.t}</h3></div>`).join("");
+}
+function showAllPhotos(){
+const extra=GALLERY_PHOTOS.filter(src=>!galleryItems.some(a=>a.img===src)).map(src=>({img:src,t:"Photo AUPROHADA",te:"AUPROHADA photo",c:"Section"}));
+const unique=new Map([...galleryItems.map(a=>[a.img,a]),...extra.map(a=>[a.img,a])]);
+galleryItems=[...unique.values()];
+galleryGrid.innerHTML=galleryItems.map((a,i)=>`<div class="gItem" onclick="openLightbox('${a.img}','${(currentLang==='en'?a.te:a.t).replace(/'/g,"")}',${i})"><img src="${a.img}" alt="${(currentLang==='en'?a.te:a.t).replace(/"/g,'&quot;')}"><h3>${typeof a==='string'?'':`<span class="tag">${categoryName(a.c)}</span><br>`}${currentLang==='en'?a.te:a.t}</h3></div>`).join("");
+}
+function filterGallery(c,btn){
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+if(c==='all'){showAllPhotos();return}
+renderGallery(data.filter(a=>a.c===c).filter(a=>a.img!==AFFICHE));
+}
+function openLightbox(src,title,index){
+galleryItems=galleryItems.length?galleryItems:[{img:src,t:title,te:title,c:"Section"}];
+lightboxIndex=typeof index==='number'?index:Math.max(0,galleryItems.findIndex(a=>a.img===src));
+lbImg.src=src;lbTitle.textContent=title;lightbox.style.display='flex';
+}
+function moveLightbox(direction){
+if(!galleryItems.length)return;
+lightboxIndex=(lightboxIndex+direction+galleryItems.length)%galleryItems.length;
+const item=galleryItems[lightboxIndex];
+lbImg.src=item.img;
+lbTitle.textContent=currentLang==='en'?item.te:item.t;
+}
 function closeLightbox(){lightbox.style.display='none'}
 lightbox.addEventListener('click',e=>{if(e.target.id==='lightbox')closeLightbox()});
+document.addEventListener('keydown',e=>{
+if(lightbox.style.display!=='flex')return;
+if(e.key==='ArrowLeft')moveLightbox(-1);
+if(e.key==='ArrowRight')moveLightbox(1);
+if(e.key==='Escape')closeLightbox();
+});
 const actes=[
 ["fa-building","Sociétés commerciales et GIE","Commercial companies and EIG","Création, fonctionnement et dissolution des sociétés commerciales et des groupements d'intérêt économique, avec les règles communes applicables dans les 17 États membres.","Creation, operation and dissolution of commercial companies."],
 ["fa-store","Droit commercial général","General commercial law","Commerçants, fonds de commerce, bail commercial et intermédiaires de commerce : le cadre quotidien de l'activité commerciale dans l'espace OHADA.","Traders, businesses, commercial leases and trade intermediaries."],

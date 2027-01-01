@@ -177,6 +177,9 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 #lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:9999;align-items:center;justify-content:center;flex-direction:column;padding:20px}
 #lightbox img{max-width:100%;max-height:78vh}#lightbox h3{color:#fff;margin-top:16px;text-align:center}
 #lightbox .close{position:absolute;top:18px;right:22px;color:#fff;font-size:32px;cursor:pointer}
+.lightboxNav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:0;background:rgba(255,255,255,.92);color:#111;font-size:38px;line-height:44px;cursor:pointer;z-index:2}
+.lightboxPrev{left:22px}.lightboxNext{right:22px}
+@media(max-width:900px){.lightboxNav{width:44px;height:44px;top:auto;bottom:18px;transform:none;font-size:34px}.lightboxPrev{left:18px}.lightboxNext{right:18px}}
 #toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,90px);opacity:0;background:#222;color:#fff;padding:14px 22px;transition:.3s;z-index:999;max-width:92vw;text-align:center}
 #toast.show{transform:translate(-50%,0);opacity:1}
 @media(max-width:900px){
