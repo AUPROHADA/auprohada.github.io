@@ -10,7 +10,7 @@ header{background:#fff}
 .topBar .left{display:flex;gap:26px;white-space:nowrap}.topBar .right{display:flex;align-items:center;gap:16px;white-space:nowrap;margin-left:auto}
 .topBar .brand{grid-column:2;grid-row:1;position:relative;display:block;width:clamp(180px,22vw,250px);line-height:0;white-space:nowrap;cursor:pointer}
 .topBar .brand img{display:block;width:100%;max-height:70px;object-fit:contain}
-.topBar .brand:before{content:none}
+.topBar .brand::before,.topBar .brand::after{content:none!important;display:none!important;background:none!important;border:0!important;box-shadow:none!important}
 .topBar .right{grid-column:3;justify-self:end}
 .topBar .group{display:flex;align-items:center;gap:10px}.topBar .divider{width:1px;height:22px;background:rgba(17,17,17,.25);flex-shrink:0}
 .topBar i{color:var(--orange);margin-right:6px}.topBar a{color:#111;font-weight:600;white-space:nowrap}
