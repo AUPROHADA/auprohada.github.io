@@ -12,20 +12,21 @@ const photos=[DEFAULT_COVER,
 "IMAGES/614021621_1359214489580588_2838388953701913086_n.jpg",
 "IMAGES/706317877_1476869601148409_7075361580900665148_n.jpg",
 "IMAGES/499502606_1153641000137939_1989514041856282511_n.jpg"];
-const GALLERY_PHOTOS=[
-DEFAULT_COVER,
-"IMAGES/499502606_1153641000137939_1989514041856282511_n.jpg",
-"IMAGES/499545453_1154316950070344_5346061862304732221_n.jpg",
-"IMAGES/614021621_1359214489580588_2838388953701913086_n.jpg",
-"IMAGES/651211965_1413280214174015_2753181910382661747_n.jpg",
-"IMAGES/686540293_1461485166020186_4757292241862499057_n.jpg",
-"IMAGES/705958315_1477171934451509_2564470403790366706_n.jpg",
-"IMAGES/706317877_1476869601148409_7075361580900665148_n.jpg",
-"IMAGES/706744428_1477171611118208_2033913880954312227_n.jpg",
-"IMAGES/706753133_1477171777784858_3419802091682389537_n.jpg",
-"IMAGES/706753180_1477171714451531_294201025880612626_n.jpg",
-"IMAGES/706781628_1476871791148190_705226284117894132_n.jpg",
-"IMAGES/708050046_1477171887784847_6663328911012317182_n.jpg"];
+const GALLERY_ITEMS=[
+{img:DEFAULT_COVER,c:"Actualité",t:"Cérémonie universitaire",te:"University ceremony",d:"Membres de l’AUPROHADA et autorités universitaires réunis à l’issue d’une cérémonie officielle.",de:"AUPROHADA members and university officials gathered after an official ceremony."},
+{img:"IMAGES/499502606_1153641000137939_1989514041856282511_n.jpg",c:"Concours",t:"Les lauréats à l’honneur",te:"Celebrating the award winners",d:"Des membres et lauréats posent avec leurs médailles après les épreuves de la Semaine OHADA.",de:"Members and award winners pose with their medals after the OHADA Week competitions."},
+{img:"IMAGES/499545453_1154316950070344_5346061862304732221_n.jpg",c:"Formation",t:"Prise de parole en public",te:"Speaking before an audience",d:"Une intervenante partage son analyse devant les participants d’une rencontre consacrée au droit.",de:"A speaker shares her analysis with participants at a law-focused meeting."},
+{img:"IMAGES/614021621_1359214489580588_2838388953701913086_n.jpg",c:"Section",t:"Accueil des nouveaux étudiants",te:"Welcoming new students",d:"Les membres de la section AUPROHADA réunis pour une cérémonie d’accueil et de présentation de l’association.",de:"AUPROHADA chapter members gather for a welcome event introducing the association."},
+{img:"IMAGES/651211965_1413280214174015_2753181910382661747_n.jpg",c:"Section",t:"Cérémonie d’accueil Akwaba",te:"Akwaba welcome ceremony",d:"Les membres et invités de la section AUPROHADA de l’Université Nord-Sud réunis pour accueillir les nouveaux étudiants.",de:"Members and guests of the AUPROHADA chapter at Université Nord-Sud gather to welcome new students."},
+{img:"IMAGES/686540293_1461485166020186_4757292241862499057_n.jpg",c:"Concours",t:"Plaidoirie en droit OHADA",te:"Pleading under OHADA law",d:"Deux candidats prennent la parole en tenue de plaideur lors d’une épreuve de concours.",de:"Two contestants present their arguments in court attire during a competition."},
+{img:"IMAGES/705958315_1477171934451509_2564470403790366706_n.jpg",c:"Concours",t:"Participants de la Semaine OHADA",te:"OHADA Week participants",d:"Des participants posent avec leurs médailles et ouvrages à l’issue des compétitions de la Semaine OHADA.",de:"Participants pose with their medals and books after the OHADA Week competitions."},
+{img:"IMAGES/706317877_1476869601148409_7075361580900665148_n.jpg",c:"Concours",t:"Préparation de la plaidoirie",te:"Preparing for the moot court",d:"Deux étudiantes en tenue de plaideuse consultent leurs documents avant une épreuve.",de:"Two students in court attire review their documents before a competition."},
+{img:"IMAGES/706744428_1477171611118208_2033913880954312227_n.jpg",c:"Concours",t:"Trophées des concours OHADA",te:"OHADA competition trophies",d:"Les trophées des concours de plaidoirie et de Crack en droit OHADA exposés parmi les ouvrages juridiques.",de:"Pleading and OHADA law competition trophies displayed among legal books."},
+{img:"IMAGES/706753133_1477171777784858_3419802091682389537_n.jpg",c:"Concours",t:"Un lauréat récompensé",te:"An award-winning contestant",d:"Un participant présente son prix et les ouvrages reçus après les épreuves.",de:"A participant displays his award and the books received after the competition."},
+{img:"IMAGES/706753180_1477171714451531_294201025880612626_n.jpg",c:"Concours",t:"Prix de la plaidoirie OHADA",te:"OHADA pleading award",d:"Un trophée de deuxième place posé devant les ouvrages remis aux lauréats du concours.",de:"A second-place trophy displayed in front of books awarded to the competition winners."},
+{img:"IMAGES/706781628_1476871791148190_705226284117894132_n.jpg",c:"Concours",t:"Prix du Concours national de plaidoirie",te:"National moot court competition award",d:"Le trophée du concours de plaidoirie OHADA posé devant les ouvrages juridiques remis aux lauréats.",de:"The OHADA moot court trophy displayed in front of legal books awarded to the winners."},
+{img:"IMAGES/708050046_1477171887784847_6663328911012317182_n.jpg",c:"Section",t:"Rencontre avec les acteurs du droit",te:"Meeting legal professionals",d:"Un échange entre représentants du monde universitaire et professionnels du droit lors d’une activité associative.",de:"University representatives and legal professionals exchange views at an association event."}
+];
 const data=[
 {t:"AKWABA, cérémonie d'accueil des nouveaux bacheliers",te:"AKWABA, welcome ceremony for new graduates",c:"Actualité",img:AFFICHE,slug:"akwaba-auprohada-uns-2027",
 d:"Le 09 janvier 2027 à 08H00, à l'Université Nord Sud, Campus Bonoumin, Salle Hamed Bakayoko. Trois panélistes, trois parcours, trois visions du droit OHADA, pour accueillir les nouveaux étudiants en Droit et leur ouvrir les portes de l'AUPROHADA. Infoline : 0102035956.",
@@ -64,41 +65,41 @@ allNews.innerHTML=data.map(card).join("");
 const archived=(window.AUPROHADA_PUBLICATIONS||[]).filter(item=>item.status==='published'&&!data.some(article=>article.slug===item.slug));
 archived.forEach(item=>allNews.appendChild(createArchiveResult(item)));
 allFormations.innerHTML=data.map((a,i)=>a.c==="Formation"?card(a,i):"").join("");
-renderGallery(GALLERY_PHOTOS.map(src=>({img:src,t:"Photo AUPROHADA",te:"AUPROHADA photo",c:"Section"})));
+renderGallery(GALLERY_ITEMS);
 renderActes();renderSections();
 }
-homeGallery.innerHTML=GALLERY_PHOTOS.slice(0,3).map(p=>`<article class="card" onclick="go('galerie')"><img loading="lazy" src="${p}" alt="Activité de l’AUPROHADA"></article>`).join("");
+homeGallery.innerHTML=GALLERY_ITEMS.slice(0,3).map(p=>`<article class="card" onclick="go('galerie')"><img loading="lazy" src="${p.img}" alt="${p.t}"></article>`).join("");
 let galleryItems=[];
 let lightboxIndex=0;
-function galleryItemList(list){
-return list.map(a=>typeof a==='string'?{img:a,t:"Photo AUPROHADA",te:"AUPROHADA photo",c:"Section"}:a).filter(a=>a.img!==AFFICHE);
-}
 function renderGallery(list){
-galleryItems=galleryItemList(list);
-galleryGrid.innerHTML=galleryItems.map((a,i)=>`<div class="gItem" onclick="openLightbox('${a.img}','${(currentLang==='en'?a.te:a.t).replace(/'/g,"")}',${i})"><img src="${a.img}" alt="${(currentLang==='en'?a.te:a.t).replace(/"/g,'&quot;')}"><h3>${typeof list[i]==='string'?'':`<span class="tag">${categoryName(a.c)}</span><br>`}${currentLang==='en'?a.te:a.t}</h3></div>`).join("");
+galleryItems=list.filter(item=>item.img!==AFFICHE);
+galleryGrid.innerHTML=galleryItems.map((item,i)=>`<article class="gItem" onclick="openGalleryPhoto(${i})"><img loading="lazy" src="${item.img}" alt="${currentLang==='en'?item.te:item.t}"><h3><span class="tag">${categoryName(item.c)}</span><br>${currentLang==='en'?item.te:item.t}</h3><p>${currentLang==='en'?item.de:item.d}</p></article>`).join("");
 }
 function showAllPhotos(){
-const extra=GALLERY_PHOTOS.filter(src=>!galleryItems.some(a=>a.img===src)).map(src=>({img:src,t:"Photo AUPROHADA",te:"AUPROHADA photo",c:"Section"}));
-const unique=new Map([...galleryItems.map(a=>[a.img,a]),...extra.map(a=>[a.img,a])]);
-galleryItems=[...unique.values()];
-galleryGrid.innerHTML=galleryItems.map((a,i)=>`<div class="gItem" onclick="openLightbox('${a.img}','${(currentLang==='en'?a.te:a.t).replace(/'/g,"")}',${i})"><img src="${a.img}" alt="${(currentLang==='en'?a.te:a.t).replace(/"/g,'&quot;')}"><h3>${typeof a==='string'?'':`<span class="tag">${categoryName(a.c)}</span><br>`}${currentLang==='en'?a.te:a.t}</h3></div>`).join("");
+renderGallery(GALLERY_ITEMS);
 }
 function filterGallery(c,btn){
 document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
 if(c==='all'){showAllPhotos();return}
-renderGallery(data.filter(a=>a.c===c).filter(a=>a.img!==AFFICHE));
+renderGallery(GALLERY_ITEMS.filter(item=>item.c===c));
 }
-function openLightbox(src,title,index){
-galleryItems=galleryItems.length?galleryItems:[{img:src,t:title,te:title,c:"Section"}];
-lightboxIndex=typeof index==='number'?index:Math.max(0,galleryItems.findIndex(a=>a.img===src));
-lbImg.src=src;lbTitle.textContent=title;lightbox.style.display='flex';
+function openGalleryPhoto(index){
+lightboxIndex=index;
+showGalleryPhoto();
+lightbox.style.display='flex';
+}
+function showGalleryPhoto(){
+const item=galleryItems[lightboxIndex];
+if(!item)return;
+lbImg.src=item.img;
+lbImg.alt=currentLang==='en'?item.te:item.t;
+lbTitle.textContent=currentLang==='en'?item.te:item.t;
+lbDescription.textContent=currentLang==='en'?item.de:item.d;
 }
 function moveLightbox(direction){
 if(!galleryItems.length)return;
 lightboxIndex=(lightboxIndex+direction+galleryItems.length)%galleryItems.length;
-const item=galleryItems[lightboxIndex];
-lbImg.src=item.img;
-lbTitle.textContent=currentLang==='en'?item.te:item.t;
+showGalleryPhoto();
 }
 function closeLightbox(){lightbox.style.display='none'}
 lightbox.addEventListener('click',e=>{if(e.target.id==='lightbox')closeLightbox()});

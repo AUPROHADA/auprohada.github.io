@@ -135,6 +135,7 @@ header{background:#fff}
 .gItem{position:relative;overflow:visible;display:flex;flex-direction:column;cursor:pointer;min-height:0}.gItem:nth-child(1){grid-column:span 2;min-height:0}
 .gItem img{width:100%;height:240px;object-fit:cover;position:static;margin-bottom:14px}
 .gItem h3{position:static;color:#111;padding:0 12px 16px;background:transparent;font-size:16px}
+.gItem p{color:#555;padding:0 12px 16px;font-size:14px}
 .gItem .tag{margin:0 0 8px}
 input,select,textarea{width:100%;padding:14px;border:1px solid #ddd;margin-bottom:12px;font-size:15px}
 label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
@@ -176,6 +177,7 @@ label{font-weight:700;font-size:.9rem;display:block;margin-top:8px}
 .footerBottom{max-width:1240px;margin:auto;background:#111;color:#ddd;border:3px solid var(--yellow);border-top:none;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:13px 28px;font-size:11.5px}.footerBottom a{color:inherit;text-decoration:none}.footerBottom a:hover{text-decoration:underline}
 #lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:9999;align-items:center;justify-content:center;flex-direction:column;padding:20px}
 #lightbox img{max-width:100%;max-height:78vh}#lightbox h3{color:#fff;margin-top:16px;text-align:center}
+#lightbox p{color:#eee;text-align:center;max-width:760px;margin-top:8px}
 #lightbox .close{position:absolute;top:18px;right:22px;color:#fff;font-size:32px;cursor:pointer}
 .lightboxNav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:0;background:rgba(255,255,255,.92);color:#111;font-size:38px;line-height:44px;cursor:pointer;z-index:2}
 .lightboxPrev{left:22px}.lightboxNext{right:22px}
