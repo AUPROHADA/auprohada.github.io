@@ -25,8 +25,7 @@ DEFAULT_COVER,
 "IMAGES/706753133_1477171777784858_3419802091682389537_n.jpg",
 "IMAGES/706753180_1477171714451531_294201025880612626_n.jpg",
 "IMAGES/706781628_1476871791148190_705226284117894132_n.jpg",
-"IMAGES/708050046_1477171887784847_6663328911012317182_n.jpg",
-"939709387_1886204942723485_4185513213850338988_n.jpg"];
+"IMAGES/708050046_1477171887784847_6663328911012317182_n.jpg"];
 const data=[
 {t:"AKWABA, cérémonie d'accueil des nouveaux bacheliers",te:"AKWABA, welcome ceremony for new graduates",c:"Actualité",img:AFFICHE,slug:"akwaba-auprohada-uns-2027",
 d:"Le 09 janvier 2027 à 08H00, à l'Université Nord Sud, Campus Bonoumin, Salle Hamed Bakayoko. Trois panélistes, trois parcours, trois visions du droit OHADA, pour accueillir les nouveaux étudiants en Droit et leur ouvrir les portes de l'AUPROHADA. Infoline : 0102035956.",

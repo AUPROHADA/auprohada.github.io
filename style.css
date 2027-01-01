@@ -9,8 +9,8 @@ header{background:#fff}
 .topBar{position:relative;background:#fff;color:#111;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:10px 4%;font-size:12.5px;overflow:visible}
 .topBar .left{display:flex;gap:26px;white-space:nowrap}.topBar .right{display:flex;align-items:center;gap:16px;white-space:nowrap;margin-left:auto}
 .topBar .brand{grid-column:2;grid-row:1;position:relative;display:block;width:clamp(180px,22vw,250px);line-height:0;white-space:nowrap;cursor:pointer}
-.topBar .brand img{position:relative;z-index:1;display:block;width:100%;max-height:70px;object-fit:contain}
-.topBar .brand:before{content:'';position:absolute;z-index:0;left:8%;right:8%;bottom:-7px;height:6px;background:var(--sky);pointer-events:none;transform:skewX(-18deg)}
+.topBar .brand img{display:block;width:100%;max-height:70px;object-fit:contain}
+.topBar .brand:before{content:none}
 .topBar .right{grid-column:3;justify-self:end}
 .topBar .group{display:flex;align-items:center;gap:10px}.topBar .divider{width:1px;height:22px;background:rgba(17,17,17,.25);flex-shrink:0}
 .topBar i{color:var(--orange);margin-right:6px}.topBar a{color:#111;font-weight:600;white-space:nowrap}
