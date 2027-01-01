@@ -71,26 +71,17 @@ const actes=[
 ["fa-file-contract","Médiation","Mediation","Règlement amiable des différends par la médiation, pour préserver les relations d'affaires tout en trouvant une solution.","Amicable settlement of disputes through mediation."],
 ["fa-landmark","Procédures collectives","Collective proceedings","Apurement du passif des entreprises en difficulté, redressement et liquidation, pour protéger créanciers et emplois.","Clearing the liabilities of companies in difficulty."]];
 const ACTE_SLUGS=["auscgie","audcg","suretes","aupsrve","arbitrage","audcif","societes-cooperatives","transport-routier","mediation","aupc"];
-const ACTE_PDF_PATHS=[
-"documents/actes-uniformes/AUSCGIE.pdf",
-"documents/actes-uniformes/AUDCG.pdf",
-"documents/actes-uniformes/AUS.pdf",
-"documents/actes-uniformes/AUPSRVE-2023.pdf",
-"documents/actes-uniformes/AUA.pdf",
-"documents/actes-uniformes/AUDCIF-SYSCOHADA.pdf",
-"documents/actes-uniformes/AUSCOOP.pdf",
-"documents/actes-uniformes/AUDTMR.pdf",
-"documents/actes-uniformes/AUM.pdf",
-"documents/actes-uniformes/AUPC.pdf"];
 function acteCard(a,index){
 const titre=currentLang==='en'?a[2]:a[1];
 const texte=currentLang==='en'?a[4]:a[3];
 const bouton=currentLang==='en'?'DOWNLOAD THE TEXT':'TÉLÉCHARGER LE TEXTE';
 const record=(window.AUPROHADA_ACTES||[]).find(item=>item.slug===ACTE_SLUGS[index]);
 const official=record&&record.officialPage?record.officialPage:'https://www.ohada.com/textes-ohada/actes-uniformes.html';
-const hasLocalPdf=record&&record.downloadLocal===true;
-const availability=hasLocalPdf?'':(currentLang==='en'?' (PDF not uploaded yet)':' (PDF à ajouter)');
-return `<article class="acteCard"><div class="acteIcon"><i class="fa-solid ${a[0]}"></i></div><span class="tag">${currentLang==='en'?'Uniform Act':'Acte Uniforme'}</span><h3>${titre}</h3><p>${texte}</p><a class="downloadBtn" href="${ACTE_PDF_PATHS[index]}" download><i class="fa-solid fa-download"></i>${bouton}${availability}</a><a class="officialLink" href="${official}" target="_blank" rel="noopener noreferrer">${currentLang==='en'?'Consult on OHADA.com':'Consulter sur OHADA.com'}</a></article>`;
+const localDownload=record&&record.downloadLocal===true;
+const downloadUrl=record&&record.downloadUrl?record.downloadUrl:official;
+const actionLabel=record&&record.downloadUrl?bouton:(currentLang==='en'?'VIEW OFFICIAL TEXT':'CONSULTER LE TEXTE OFFICIEL');
+const downloadAttrs=localDownload?' download':' target="_blank" rel="noopener noreferrer"';
+return `<article class="acteCard"><div class="acteIcon"><i class="fa-solid ${a[0]}"></i></div><span class="tag">${currentLang==='en'?'Uniform Act':'Acte Uniforme'}</span><h3>${titre}</h3><p>${texte}</p><a class="downloadBtn" href="${downloadUrl}"${downloadAttrs}><i class="fa-solid fa-download"></i>${actionLabel}</a><a class="officialLink" href="${official}" target="_blank" rel="noopener noreferrer">${currentLang==='en'?'Consult on OHADA.com':'Consulter sur OHADA.com'}</a></article>`;
 }
 function renderActes(){actesGrid.innerHTML=actes.map(acteCard).join("");homeActes.innerHTML=actes.slice(0,3).map((a,i)=>acteCard(a,i)).join("")}
 const sections=[
