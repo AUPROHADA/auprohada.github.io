@@ -1203,7 +1203,7 @@ html.aup-lightbox-restoring {
   overflow: hidden;
   border: 1px solid var(--line, #e4e7ec);
   border-radius: 18px;
-  background: linear-gradient(135deg, #fff 0%, #fff 62%, #fff5ee 100%);
+  background: #fff;
   box-shadow: 0 8px 24px rgba(20, 20, 27, .06);
   text-align: left;
   transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
@@ -1352,7 +1352,7 @@ html.aup-lightbox-restoring {
   padding: 13px 14px !important;
   border: 1px solid var(--line, #e4e7ec) !important;
   border-radius: 14px;
-  background: linear-gradient(135deg, #fff 0%, #fff 70%, #fff5ee 100%);
+  background: #fff;
   color: var(--ink, #14141B);
 }
 
